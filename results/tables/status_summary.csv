@@ -1,0 +1,262 @@
+experiment,image,constraints,pad_factor,status,mask_kind,keep
+E3,aerial,non-neg,1.0,fail,,
+E3,aerial,non-neg,1.5,fail,,
+E3,aerial,non-neg,2.0,fail,,
+E3,aerial,non-neg,3.0,fail,,
+E3,aerial,none,1.0,fail,,
+E3,aerial,none,1.5,fail,,
+E3,aerial,none,2.0,fail,,
+E3,aerial,none,3.0,fail,,
+E3,aerial,support,1.0,fail,,
+E3,aerial,support,1.5,fail,,
+E3,aerial,support,2.0,ambiguous,,
+E3,aerial,support,3.0,ambiguous,,
+E3,aerial,support + non-neg,1.0,fail,,
+E3,aerial,support + non-neg,1.5,fail,,
+E3,aerial,support + non-neg,2.0,success,,
+E3,aerial,support + non-neg,3.0,success,,
+E3,baboon,non-neg,1.0,fail,,
+E3,baboon,non-neg,1.5,fail,,
+E3,baboon,non-neg,2.0,fail,,
+E3,baboon,non-neg,3.0,fail,,
+E3,baboon,none,1.0,fail,,
+E3,baboon,none,1.5,fail,,
+E3,baboon,none,2.0,fail,,
+E3,baboon,none,3.0,fail,,
+E3,baboon,support,1.0,fail,,
+E3,baboon,support,1.5,fail,,
+E3,baboon,support,2.0,fail,,
+E3,baboon,support,3.0,ambiguous,,
+E3,baboon,support + non-neg,1.0,fail,,
+E3,baboon,support + non-neg,1.5,fail,,
+E3,baboon,support + non-neg,2.0,fail,,
+E3,baboon,support + non-neg,3.0,ambiguous,,
+E3,cameraman,non-neg,1.0,fail,,
+E3,cameraman,non-neg,1.5,fail,,
+E3,cameraman,non-neg,2.0,fail,,
+E3,cameraman,non-neg,3.0,fail,,
+E3,cameraman,none,1.0,fail,,
+E3,cameraman,none,1.5,fail,,
+E3,cameraman,none,2.0,fail,,
+E3,cameraman,none,3.0,fail,,
+E3,cameraman,support,1.0,fail,,
+E3,cameraman,support,1.5,fail,,
+E3,cameraman,support,2.0,ambiguous,,
+E3,cameraman,support,3.0,ambiguous,,
+E3,cameraman,support + non-neg,1.0,fail,,
+E3,cameraman,support + non-neg,1.5,fail,,
+E3,cameraman,support + non-neg,2.0,success,,
+E3,cameraman,support + non-neg,3.0,success,,
+E3,coins,non-neg,1.0,fail,,
+E3,coins,non-neg,1.5,fail,,
+E3,coins,non-neg,2.0,fail,,
+E3,coins,non-neg,3.0,fail,,
+E3,coins,none,1.0,fail,,
+E3,coins,none,1.5,fail,,
+E3,coins,none,2.0,fail,,
+E3,coins,none,3.0,fail,,
+E3,coins,support,1.0,fail,,
+E3,coins,support,1.5,fail,,
+E3,coins,support,2.0,fail,,
+E3,coins,support,3.0,fail,,
+E3,coins,support + non-neg,1.0,fail,,
+E3,coins,support + non-neg,1.5,fail,,
+E3,coins,support + non-neg,2.0,degraded,,
+E3,coins,support + non-neg,3.0,ambiguous,,
+E3,disc,non-neg,1.0,fail,,
+E3,disc,non-neg,1.5,fail,,
+E3,disc,non-neg,2.0,fail,,
+E3,disc,non-neg,3.0,fail,,
+E3,disc,none,1.0,fail,,
+E3,disc,none,1.5,fail,,
+E3,disc,none,2.0,fail,,
+E3,disc,none,3.0,fail,,
+E3,disc,support,1.0,fail,,
+E3,disc,support,1.5,fail,,
+E3,disc,support,2.0,fail,,
+E3,disc,support,3.0,fail,,
+E3,disc,support + non-neg,1.0,fail,,
+E3,disc,support + non-neg,1.5,success,,
+E3,disc,support + non-neg,2.0,success,,
+E3,disc,support + non-neg,3.0,success,,
+E3,horse,non-neg,1.0,fail,,
+E3,horse,non-neg,1.5,fail,,
+E3,horse,non-neg,2.0,fail,,
+E3,horse,non-neg,3.0,fail,,
+E3,horse,none,1.0,fail,,
+E3,horse,none,1.5,fail,,
+E3,horse,none,2.0,fail,,
+E3,horse,none,3.0,fail,,
+E3,horse,support,1.0,fail,,
+E3,horse,support,1.5,fail,,
+E3,horse,support,2.0,fail,,
+E3,horse,support,3.0,ambiguous,,
+E3,horse,support + non-neg,1.0,fail,,
+E3,horse,support + non-neg,1.5,ambiguous,,
+E3,horse,support + non-neg,2.0,success,,
+E3,horse,support + non-neg,3.0,success,,
+E3,house,non-neg,1.0,fail,,
+E3,house,non-neg,1.5,fail,,
+E3,house,non-neg,2.0,fail,,
+E3,house,non-neg,3.0,fail,,
+E3,house,none,1.0,fail,,
+E3,house,none,1.5,fail,,
+E3,house,none,2.0,fail,,
+E3,house,none,3.0,fail,,
+E3,house,support,1.0,fail,,
+E3,house,support,1.5,fail,,
+E3,house,support,2.0,ambiguous,,
+E3,house,support,3.0,ambiguous,,
+E3,house,support + non-neg,1.0,fail,,
+E3,house,support + non-neg,1.5,fail,,
+E3,house,support + non-neg,2.0,ambiguous,,
+E3,house,support + non-neg,3.0,success,,
+E3,letter_F,non-neg,1.0,fail,,
+E3,letter_F,non-neg,1.5,fail,,
+E3,letter_F,non-neg,2.0,degraded,,
+E3,letter_F,non-neg,3.0,degraded,,
+E3,letter_F,none,1.0,fail,,
+E3,letter_F,none,1.5,fail,,
+E3,letter_F,none,2.0,fail,,
+E3,letter_F,none,3.0,fail,,
+E3,letter_F,support,1.0,fail,,
+E3,letter_F,support,1.5,fail,,
+E3,letter_F,support,2.0,fail,,
+E3,letter_F,support,3.0,fail,,
+E3,letter_F,support + non-neg,1.0,fail,,
+E3,letter_F,support + non-neg,1.5,ambiguous,,
+E3,letter_F,support + non-neg,2.0,success,,
+E3,letter_F,support + non-neg,3.0,success,,
+E3,phantom,non-neg,1.0,fail,,
+E3,phantom,non-neg,1.5,fail,,
+E3,phantom,non-neg,2.0,fail,,
+E3,phantom,non-neg,3.0,fail,,
+E3,phantom,none,1.0,fail,,
+E3,phantom,none,1.5,fail,,
+E3,phantom,none,2.0,fail,,
+E3,phantom,none,3.0,fail,,
+E3,phantom,support,1.0,fail,,
+E3,phantom,support,1.5,fail,,
+E3,phantom,support,2.0,fail,,
+E3,phantom,support,3.0,fail,,
+E3,phantom,support + non-neg,1.0,fail,,
+E3,phantom,support + non-neg,1.5,fail,,
+E3,phantom,support + non-neg,2.0,degraded,,
+E3,phantom,support + non-neg,3.0,degraded,,
+E4,aerial,,,success,full,1.0
+E4,aerial,,,fail,highpass,0.2
+E4,aerial,,,fail,highpass,0.4
+E4,aerial,,,fail,highpass,0.6
+E4,aerial,,,fail,highpass,0.8
+E4,aerial,,,fail,lowpass,0.2
+E4,aerial,,,degraded,lowpass,0.4
+E4,aerial,,,degraded,lowpass,0.6
+E4,aerial,,,success,lowpass,0.8
+E4,aerial,,,fail,random,0.2
+E4,aerial,,,fail,random,0.4
+E4,aerial,,,fail,random,0.6
+E4,aerial,,,ambiguous,random,0.8
+E4,baboon,,,fail,full,1.0
+E4,baboon,,,fail,highpass,0.2
+E4,baboon,,,fail,highpass,0.4
+E4,baboon,,,fail,highpass,0.6
+E4,baboon,,,fail,highpass,0.8
+E4,baboon,,,fail,lowpass,0.2
+E4,baboon,,,fail,lowpass,0.4
+E4,baboon,,,fail,lowpass,0.6
+E4,baboon,,,fail,lowpass,0.8
+E4,baboon,,,fail,random,0.2
+E4,baboon,,,fail,random,0.4
+E4,baboon,,,fail,random,0.6
+E4,baboon,,,fail,random,0.8
+E4,cameraman,,,success,full,1.0
+E4,cameraman,,,fail,highpass,0.2
+E4,cameraman,,,fail,highpass,0.4
+E4,cameraman,,,fail,highpass,0.6
+E4,cameraman,,,fail,highpass,0.8
+E4,cameraman,,,fail,lowpass,0.2
+E4,cameraman,,,degraded,lowpass,0.4
+E4,cameraman,,,degraded,lowpass,0.6
+E4,cameraman,,,success,lowpass,0.8
+E4,cameraman,,,fail,random,0.2
+E4,cameraman,,,fail,random,0.4
+E4,cameraman,,,fail,random,0.6
+E4,cameraman,,,ambiguous,random,0.8
+E4,coins,,,degraded,full,1.0
+E4,coins,,,fail,highpass,0.2
+E4,coins,,,fail,highpass,0.4
+E4,coins,,,fail,highpass,0.6
+E4,coins,,,fail,highpass,0.8
+E4,coins,,,fail,lowpass,0.2
+E4,coins,,,fail,lowpass,0.4
+E4,coins,,,degraded,lowpass,0.6
+E4,coins,,,degraded,lowpass,0.8
+E4,coins,,,fail,random,0.2
+E4,coins,,,fail,random,0.4
+E4,coins,,,fail,random,0.6
+E4,coins,,,degraded,random,0.8
+E4,disc,,,success,full,1.0
+E4,disc,,,fail,highpass,0.2
+E4,disc,,,fail,highpass,0.4
+E4,disc,,,fail,highpass,0.6
+E4,disc,,,fail,highpass,0.8
+E4,disc,,,degraded,lowpass,0.2
+E4,disc,,,degraded,lowpass,0.4
+E4,disc,,,degraded,lowpass,0.6
+E4,disc,,,success,lowpass,0.8
+E4,disc,,,fail,random,0.2
+E4,disc,,,ambiguous,random,0.4
+E4,disc,,,success,random,0.6
+E4,disc,,,success,random,0.8
+E4,horse,,,success,full,1.0
+E4,horse,,,fail,highpass,0.2
+E4,horse,,,fail,highpass,0.4
+E4,horse,,,fail,highpass,0.6
+E4,horse,,,fail,highpass,0.8
+E4,horse,,,degraded,lowpass,0.2
+E4,horse,,,degraded,lowpass,0.4
+E4,horse,,,degraded,lowpass,0.6
+E4,horse,,,success,lowpass,0.8
+E4,horse,,,fail,random,0.2
+E4,horse,,,fail,random,0.4
+E4,horse,,,fail,random,0.6
+E4,horse,,,success,random,0.8
+E4,house,,,ambiguous,full,1.0
+E4,house,,,fail,highpass,0.2
+E4,house,,,fail,highpass,0.4
+E4,house,,,fail,highpass,0.6
+E4,house,,,fail,highpass,0.8
+E4,house,,,fail,lowpass,0.2
+E4,house,,,degraded,lowpass,0.4
+E4,house,,,degraded,lowpass,0.6
+E4,house,,,ambiguous,lowpass,0.8
+E4,house,,,fail,random,0.2
+E4,house,,,fail,random,0.4
+E4,house,,,fail,random,0.6
+E4,house,,,fail,random,0.8
+E4,letter_F,,,success,full,1.0
+E4,letter_F,,,fail,highpass,0.2
+E4,letter_F,,,fail,highpass,0.4
+E4,letter_F,,,fail,highpass,0.6
+E4,letter_F,,,fail,highpass,0.8
+E4,letter_F,,,ambiguous,lowpass,0.2
+E4,letter_F,,,success,lowpass,0.4
+E4,letter_F,,,success,lowpass,0.6
+E4,letter_F,,,success,lowpass,0.8
+E4,letter_F,,,fail,random,0.2
+E4,letter_F,,,ambiguous,random,0.4
+E4,letter_F,,,success,random,0.6
+E4,letter_F,,,success,random,0.8
+E4,phantom,,,degraded,full,1.0
+E4,phantom,,,fail,highpass,0.2
+E4,phantom,,,fail,highpass,0.4
+E4,phantom,,,fail,highpass,0.6
+E4,phantom,,,fail,highpass,0.8
+E4,phantom,,,fail,lowpass,0.2
+E4,phantom,,,fail,lowpass,0.4
+E4,phantom,,,fail,lowpass,0.6
+E4,phantom,,,degraded,lowpass,0.8
+E4,phantom,,,fail,random,0.2
+E4,phantom,,,fail,random,0.4
+E4,phantom,,,fail,random,0.6
+E4,phantom,,,fail,random,0.8

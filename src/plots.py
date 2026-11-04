@@ -41,3 +41,84 @@ def plot_comparison(er):
     for ax in axes:
         ax.axis("off")
     plt.show()
+
+
+def plot_bars(df, value, group="image", hue="algorithm", save=None):
+    """mean of `value` per group, one bar per hue, error bar = std over the runs"""
+    stats = df.groupby([group, hue])[value].agg(["mean", "std"]).unstack()
+    ax = stats["mean"].plot.bar(yerr=stats["std"], capsize=2, figsize=(10, 4))
+    ax.set_ylabel(value)
+    ax.grid(axis="y")
+    plt.tight_layout()
+    if save:
+        plt.savefig(save, dpi=150)
+    plt.show()
+
+
+def plot_lines(df, x, value, hue=None, save=None):
+    """mean of `value` against x (one line per hue), averaged over images and seeds"""
+    fig, ax = plt.subplots(figsize=(6, 4))
+    groups = [(None, df)] if hue is None else df.groupby(hue)
+    for name, d in groups:
+        m = d.groupby(x)[value].mean()
+        ax.plot(m.index, m.values, marker="o", label=name)
+    ax.set_xlabel(x)
+    ax.set_ylabel(value)
+    ax.grid(True)
+    if hue is not None:
+        ax.legend(title=hue)
+    plt.tight_layout()
+    if save:
+        plt.savefig(save, dpi=150)
+    plt.show()
+
+
+def plot_heatmap(table, title="", save=None, vmin=0, vmax=1):
+    """table: DataFrame (rows x columns) of numbers"""
+    fig, ax = plt.subplots(figsize=(1 + 0.9 * table.shape[1], 1 + 0.45 * table.shape[0]))
+    im = ax.imshow(table.values, cmap="viridis", vmin=vmin, vmax=vmax, aspect="auto")
+    ax.set_xticks(range(table.shape[1]))
+    ax.set_xticklabels(table.columns)
+    ax.set_yticks(range(table.shape[0]))
+    ax.set_yticklabels(table.index)
+    for i in range(table.shape[0]):
+        for j in range(table.shape[1]):
+            ax.text(j, i, f"{table.values[i, j]:.2f}", ha="center", va="center", color="w", fontsize=8)
+    ax.set_title(title)
+    plt.colorbar(im)
+    plt.tight_layout()
+    if save:
+        plt.savefig(save, dpi=150)
+    plt.show()
+
+
+def plot_recon_grid(runs, rows, cols, originals=None, save=None, size=1.7):
+    """One panel for every (row, col) value, showing the reconstruction. If there are several
+    seeds, the run with the lowest fourier error is shown (we cannot pick by SSIM in a real problem).
+    runs      : result of run_all(..., keep_recon=True)
+    originals : dict row value -> original image, shown as an extra first column"""
+    runs = runs.reset_index(drop=True)
+    best = runs.loc[runs.groupby([rows, cols]).fourier_err.idxmin()].set_index([rows, cols])
+    row_vals = list(dict.fromkeys(runs[rows]))
+    col_vals = list(dict.fromkeys(runs[cols]))
+    offset = 1 if originals is not None else 0
+
+    fig, axes = plt.subplots(len(row_vals), len(col_vals) + offset,
+                             figsize=(size * (len(col_vals) + offset), size * 1.25 * len(row_vals)), squeeze=False)
+    for i, r in enumerate(row_vals):
+        if originals is not None:
+            axes[i, 0].imshow(originals[r], cmap="gray", vmin=0, vmax=1)
+            axes[i, 0].set_title("original" if i == 0 else "", fontsize=8)
+        for j, c in enumerate(col_vals):
+            run = best.loc[(r, c)]
+            axes[i, j + offset].imshow(run.recon, cmap="gray", vmin=0, vmax=1)
+            title = f"{c}\n" if i == 0 else ""
+            axes[i, j + offset].set_title(f"{title}SSIM {run.ssim:.2f}", fontsize=8)
+        axes[i, 0].set_ylabel(str(r), fontsize=8)
+    for ax in axes.ravel():
+        ax.set_xticks([])
+        ax.set_yticks([])
+    plt.tight_layout()
+    if save:
+        plt.savefig(save, dpi=150)
+    plt.show()
