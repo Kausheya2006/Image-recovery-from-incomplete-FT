@@ -16,14 +16,14 @@ def psnr(a, b, data_range=1.0):
 
 def ssim(a, b, data_range=1.0, win=7):
     """structural similarity, uniform win x win window (same settings as skimage's default)"""
-    c1, c2 = (0.01 * data_range) ** 2, (0.03 * data_range) ** 2
-    n = win * win
+    c1, c2 = (0.01 * data_range) ** 2, (0.03 * data_range) ** 2  # stability constants
+    n = win * win   # sliding box filter
     cov_norm = n / (n - 1)            # sample covariance
 
-    mu_a, mu_b = uniform_filter(a, win), uniform_filter(b, win)
-    var_a = cov_norm * (uniform_filter(a * a, win) - mu_a ** 2)
+    mu_a, mu_b = uniform_filter(a, win), uniform_filter(b, win)  # sliding avg; same shape as image
+    var_a = cov_norm * (uniform_filter(a * a, win) - mu_a ** 2)  # Var(X) = E(X^2) - E(X)^2
     var_b = cov_norm * (uniform_filter(b * b, win) - mu_b ** 2)
-    cov = cov_norm * (uniform_filter(a * b, win) - mu_a * mu_b)
+    cov = cov_norm * (uniform_filter(a * b, win) - mu_a * mu_b)  # Cov(X, Y) = E(XY) - E(X)E(Y)
 
     s = ((2 * mu_a * mu_b + c1) * (2 * cov + c2)) / ((mu_a ** 2 + mu_b ** 2 + c1) * (var_a + var_b + c2))
     pad = (win - 1) // 2

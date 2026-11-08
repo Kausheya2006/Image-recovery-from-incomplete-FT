@@ -27,7 +27,7 @@ IMAGES = {
 
 DEFAULTS = dict(
     image="house", size=64, algorithm="hio", beta=0.9, seed=0, init="random",
-    pad_factor=2, nonneg=True, use_support=True, mask_kind="full", keep=1.0,
+    pad_factor=2, nonneg=True, use_support=True, margin=0, mask_kind="full", keep=1.0,
     n_iter=1000, tol=1e-3, patience=None,
     lam=10.0, rho1=1.0, rho2=1.0, rho3=1.0,       # only used by admm / tv
 )
@@ -45,7 +45,7 @@ def make_model(s, img):
     mask = get_mask(s["mask_kind"], padded.shape, s["keep"], seed=s["seed"])
     kwargs = dict(pad_factor=s["pad_factor"], n_iter=s["n_iter"], init=s["init"], seed=s["seed"],
                   tol=s["tol"], patience=s["patience"], nonneg=s["nonneg"],
-                  use_support=s["use_support"], mask=mask)
+                  use_support=s["use_support"], margin=s["margin"], mask=mask)
     if s["algorithm"] == "er":
         if kwargs["patience"] is None:
             kwargs["patience"] = 100          # ER stalls, no need to run it for the full n_iter

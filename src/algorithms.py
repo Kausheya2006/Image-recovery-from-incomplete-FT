@@ -1,5 +1,6 @@
 """Phase retrieval: Error Reduction (ER) and Hybrid Input-Output (HIO)."""
 import numpy as np
+from scipy.ndimage import binary_dilation
 from utils import pad_image
 
 
@@ -60,12 +61,13 @@ class ER:
     nonneg      : use the non-negativity constraint
     use_support : use the known support (the original image region), otherwise the
                   whole padded canvas is allowed
+    margin      : make the support looser, it is grown by this many pixels in every direction
     mask        : which fourier coefficients were measured (None = all)
     """
 
     def __init__(self, image, pad_factor=2, n_iter=200, init="random", seed=0,
                  tol=1e-3, patience=None, min_gain=0.01,
-                 nonneg=True, use_support=True, mask=None):
+                 nonneg=True, use_support=True, margin=0, mask=None):
         self.image = image
         self.n_iter = n_iter
         self.init = init
@@ -78,6 +80,8 @@ class ER:
 
         padded, self.region = pad_image(image, pad_factor)
         self.support = self.region if use_support else np.ones_like(self.region)
+        if use_support and margin > 0:
+            self.support = binary_dilation(self.region, structure=np.ones((3, 3)), iterations=margin)
         self.M = np.abs(np.fft.fft2(padded))      # the measurement (magnitude only)
 
     def crop(self, g):
