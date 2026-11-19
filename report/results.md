@@ -119,24 +119,26 @@ Both algorithms with the same settings on every image.
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| ER | 380 | 0.01 | 0.37 | 18.45 | 428.89 |
-| HIO | 380 | 0.62 | 0.85 | 41.55 | 686.95 |
+| ER | 380 | 0.8% | 0.375 | 18.5 | 429 |
+| HIO | 380 | 61.6% | 0.848 | 41.6 | 687 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | ER | HIO |
 |---|---|---|
-| smooth | 0.00 | 0.47 |
-| edges | 0.00 | 0.42 |
-| texture | 0.05 | 0.68 |
-| natural | 0.00 | 0.57 |
-| aerial | 0.00 | 0.55 |
-| medical | 0.00 | 0.72 |
-| sparse | 0.00 | 1.00 |
-| binary | 0.00 | 1.00 |
-| synthetic | 0.00 | 1.00 |
+| smooth | 0% | 47% |
+| edges | 0% | 42% |
+| texture | 5% | 68% |
+| natural | 0% | 57% |
+| aerial | 0% | 55% |
+| medical | 0% | 72% |
+| sparse | 0% | 100% |
+| binary | 0% | 100% |
+| synthetic | 0% | 100% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -261,26 +263,28 @@ HIO with different beta.
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| beta=0.5 | 190 | 0.74 | 0.91 | 45.20 | 621.54 |
-| beta=0.7 | 190 | 0.73 | 0.90 | 44.77 | 634.00 |
-| beta=0.9 | 190 | 0.59 | 0.84 | 40.84 | 702.29 |
-| beta=1.0 | 190 | 0.52 | 0.82 | 38.81 | 727.67 |
+| beta=0.5 | 190 | 73.7% | 0.913 | 45.2 | 622 |
+| beta=0.7 | 190 | 73.2% | 0.898 | 44.8 | 634 |
+| beta=0.9 | 190 | 58.9% | 0.842 | 40.8 | 702 |
+| beta=1.0 | 190 | 52.1% | 0.817 | 38.8 | 728 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | beta=0.5 | beta=0.7 | beta=0.9 | beta=1.0 |
 |---|---|---|---|---|
-| smooth | 0.67 | 0.67 | 0.40 | 0.27 |
-| edges | 0.47 | 0.43 | 0.33 | 0.27 |
-| texture | 0.83 | 0.77 | 0.67 | 0.63 |
-| natural | 0.75 | 0.77 | 0.55 | 0.48 |
-| aerial | 0.70 | 0.60 | 0.50 | 0.50 |
-| medical | 0.75 | 0.85 | 0.75 | 0.70 |
-| sparse | 1.00 | 1.00 | 1.00 | 1.00 |
-| binary | 1.00 | 1.00 | 1.00 | 1.00 |
-| synthetic | 1.00 | 1.00 | 1.00 | 0.80 |
+| smooth | 67% | 67% | 40% | 27% |
+| edges | 47% | 43% | 33% | 27% |
+| texture | 83% | 77% | 67% | 63% |
+| natural | 75% | 77% | 55% | 48% |
+| aerial | 70% | 60% | 50% | 50% |
+| medical | 75% | 85% | 75% | 70% |
+| sparse | 100% | 100% | 100% | 100% |
+| binary | 100% | 100% | 100% | 100% |
+| synthetic | 100% | 100% | 100% | 80% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -403,30 +407,32 @@ Zero phase, one random phase, and several random restarts (the run with the lowe
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| HIO zero | 38 | 0.61 | 0.85 | 42.23 | 653.11 |
-| HIO 1 random | 380 | 0.62 | 0.85 | 41.55 | 686.95 |
-| HIO best of 5 | 76 | 0.79 | 0.92 | 47.41 | 645.29 |
-| HIO best of 10 | 38 | 0.84 | 0.95 | 49.06 | 594.21 |
-| ER zero | 38 | 0.00 | 0.39 | 18.51 | 422.29 |
-| ER 1 random | 380 | 0.01 | 0.37 | 18.45 | 428.89 |
-| ER best of 5 | 76 | 0.03 | 0.43 | 19.60 | 477.01 |
-| ER best of 10 | 38 | 0.03 | 0.46 | 20.20 | 487.47 |
+| HIO zero | 38 | 60.5% | 0.849 | 42.2 | 653 |
+| HIO 1 random | 380 | 61.6% | 0.848 | 41.6 | 687 |
+| HIO best of 5 | 76 | 78.9% | 0.924 | 47.4 | 645 |
+| HIO best of 10 | 38 | 84.2% | 0.948 | 49.1 | 594 |
+| ER zero | 38 | 0.0% | 0.388 | 18.5 | 422 |
+| ER 1 random | 380 | 0.8% | 0.375 | 18.5 | 429 |
+| ER best of 5 | 76 | 2.6% | 0.429 | 19.6 | 477 |
+| ER best of 10 | 38 | 2.6% | 0.463 | 20.2 | 487 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | HIO zero | HIO 1 random | HIO best of 5 | HIO best of 10 | ER zero | ER 1 random | ER best of 5 | ER best of 10 |
 |---|---|---|---|---|---|---|---|---|
-| smooth | 0.33 | 0.47 | 0.67 | 0.67 | 0.00 | 0.00 | 0.00 | 0.00 |
-| edges | 0.33 | 0.42 | 0.58 | 0.67 | 0.00 | 0.00 | 0.00 | 0.00 |
-| texture | 0.67 | 0.68 | 0.83 | 0.83 | 0.00 | 0.05 | 0.17 | 0.17 |
-| natural | 0.69 | 0.57 | 0.77 | 0.85 | 0.00 | 0.00 | 0.00 | 0.00 |
-| aerial | 0.50 | 0.55 | 0.75 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| medical | 0.50 | 0.72 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| sparse | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| binary | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| synthetic | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| smooth | 33% | 47% | 67% | 67% | 0% | 0% | 0% | 0% |
+| edges | 33% | 42% | 58% | 67% | 0% | 0% | 0% | 0% |
+| texture | 67% | 68% | 83% | 83% | 0% | 5% | 17% | 17% |
+| natural | 69% | 57% | 77% | 85% | 0% | 0% | 0% | 0% |
+| aerial | 50% | 55% | 75% | 100% | 0% | 0% | 0% | 0% |
+| medical | 50% | 72% | 100% | 100% | 0% | 0% | 0% | 0% |
+| sparse | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% |
+| binary | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% |
+| synthetic | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -555,38 +561,40 @@ Constraints: none, NN = non-negativity only, S = known support only, NN+S = both
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| none 1.0x | 190 | 0.00 | 0.05 | 9.95 | 2.00 |
-| none 1.5x | 190 | 0.00 | 0.01 | 6.15 | 2.00 |
-| none 2.0x | 190 | 0.00 | 0.02 | 7.55 | 2.00 |
-| none 3.0x | 190 | 0.00 | -0.04 | 5.54 | 2.00 |
-| NN 1.0x | 190 | 0.00 | 0.20 | 16.11 | 40.56 |
-| NN 1.5x | 190 | 0.01 | 0.10 | 9.34 | 169.16 |
-| NN 2.0x | 190 | 0.00 | 0.09 | 8.03 | 981.14 |
-| NN 3.0x | 190 | 0.00 | 0.05 | 6.87 | 978.33 |
-| S 1.0x | 190 | 0.00 | 0.05 | 9.95 | 2.00 |
-| S 1.5x | 190 | 0.00 | 0.04 | 8.08 | 1000.00 |
-| S 2.0x | 190 | 0.19 | 0.18 | 15.02 | 779.42 |
-| S 3.0x | 190 | 0.12 | -0.03 | 8.16 | 604.63 |
-| NN+S 1.0x | 190 | 0.00 | 0.20 | 16.11 | 40.56 |
-| NN+S 1.5x | 190 | 0.06 | 0.45 | 21.42 | 998.83 |
-| NN+S 2.0x | 190 | 0.59 | 0.84 | 40.84 | 702.29 |
-| NN+S 3.0x | 190 | 0.79 | 0.92 | 46.78 | 531.14 |
+| none 1.0x | 190 | 0.0% | 0.046 | 10.0 | 2 |
+| none 1.5x | 190 | 0.0% | 0.005 | 6.1 | 2 |
+| none 2.0x | 190 | 0.0% | 0.021 | 7.6 | 2 |
+| none 3.0x | 190 | 0.0% | -0.038 | 5.5 | 2 |
+| NN 1.0x | 190 | 0.0% | 0.204 | 16.1 | 41 |
+| NN 1.5x | 190 | 0.5% | 0.099 | 9.3 | 169 |
+| NN 2.0x | 190 | 0.0% | 0.087 | 8.0 | 981 |
+| NN 3.0x | 190 | 0.0% | 0.051 | 6.9 | 978 |
+| S 1.0x | 190 | 0.0% | 0.046 | 10.0 | 2 |
+| S 1.5x | 190 | 0.0% | 0.040 | 8.1 | 1000 |
+| S 2.0x | 190 | 19.5% | 0.183 | 15.0 | 779 |
+| S 3.0x | 190 | 11.6% | -0.025 | 8.2 | 605 |
+| NN+S 1.0x | 190 | 0.0% | 0.204 | 16.1 | 41 |
+| NN+S 1.5x | 190 | 6.3% | 0.448 | 21.4 | 999 |
+| NN+S 2.0x | 190 | 58.9% | 0.842 | 40.8 | 702 |
+| NN+S 3.0x | 190 | 78.9% | 0.923 | 46.8 | 531 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | none 1.0x | none 1.5x | none 2.0x | none 3.0x | NN 1.0x | NN 1.5x | NN 2.0x | NN 3.0x | S 1.0x | S 1.5x | S 2.0x | S 3.0x | NN+S 1.0x | NN+S 1.5x | NN+S 2.0x | NN+S 3.0x |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| smooth | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.27 | 0.13 | 0.00 | 0.00 | 0.40 | 0.67 |
-| edges | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.13 | 0.10 | 0.00 | 0.00 | 0.33 | 0.70 |
-| texture | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.27 | 0.17 | 0.00 | 0.10 | 0.67 | 0.83 |
-| natural | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.23 | 0.09 | 0.00 | 0.00 | 0.55 | 0.75 |
-| aerial | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.20 | 0.00 | 0.00 | 0.50 | 0.80 |
-| medical | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.15 | 0.00 | 0.00 | 0.75 | 0.85 |
-| sparse | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 1.00 | 1.00 |
-| binary | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.60 | 1.00 | 1.00 |
-| synthetic | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.10 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.60 | 1.00 | 1.00 |
+| smooth | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 27% | 13% | 0% | 0% | 40% | 67% |
+| edges | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 13% | 10% | 0% | 0% | 33% | 70% |
+| texture | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 27% | 17% | 0% | 10% | 67% | 83% |
+| natural | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 23% | 9% | 0% | 0% | 55% | 75% |
+| aerial | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 20% | 20% | 0% | 0% | 50% | 80% |
+| medical | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 20% | 15% | 0% | 0% | 75% | 85% |
+| sparse | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 20% | 0% | 0% | 100% | 100% |
+| binary | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 60% | 100% | 100% |
+| synthetic | 0% | 0% | 0% | 0% | 0% | 10% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 60% | 100% | 100% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -730,28 +738,30 @@ The support is grown by a margin of pixels in every direction (the canvas is 128
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| +0px | 190 | 0.59 | 0.84 | 40.84 | 702.29 |
-| +2px | 190 | 0.41 | 0.73 | 19.57 | 832.40 |
-| +4px | 190 | 0.15 | 0.62 | 16.70 | 902.68 |
-| +8px | 190 | 0.01 | 0.45 | 13.74 | 960.34 |
-| +16px | 190 | 0.00 | 0.22 | 10.86 | 990.65 |
-| +32px | 190 | 0.00 | 0.09 | 8.03 | 981.14 |
+| +0px | 190 | 58.9% | 0.842 | 40.8 | 702 |
+| +2px | 190 | 40.5% | 0.731 | 19.6 | 832 |
+| +4px | 190 | 15.3% | 0.622 | 16.7 | 903 |
+| +8px | 190 | 1.1% | 0.447 | 13.7 | 960 |
+| +16px | 190 | 0.0% | 0.218 | 10.9 | 991 |
+| +32px | 190 | 0.0% | 0.087 | 8.0 | 981 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | +0px | +2px | +4px | +8px | +16px | +32px |
 |---|---|---|---|---|---|---|
-| smooth | 0.40 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 |
-| edges | 0.33 | 0.20 | 0.03 | 0.00 | 0.00 | 0.00 |
-| texture | 0.67 | 0.47 | 0.07 | 0.00 | 0.00 | 0.00 |
-| natural | 0.55 | 0.37 | 0.15 | 0.00 | 0.00 | 0.00 |
-| aerial | 0.50 | 0.50 | 0.20 | 0.00 | 0.00 | 0.00 |
-| medical | 0.75 | 0.25 | 0.05 | 0.00 | 0.00 | 0.00 |
-| sparse | 1.00 | 1.00 | 0.60 | 0.00 | 0.00 | 0.00 |
-| binary | 1.00 | 1.00 | 0.40 | 0.00 | 0.00 | 0.00 |
-| synthetic | 1.00 | 1.00 | 0.80 | 0.20 | 0.00 | 0.00 |
+| smooth | 40% | 20% | 0% | 0% | 0% | 0% |
+| edges | 33% | 20% | 3% | 0% | 0% | 0% |
+| texture | 67% | 47% | 7% | 0% | 0% | 0% |
+| natural | 55% | 37% | 15% | 0% | 0% | 0% |
+| aerial | 50% | 50% | 20% | 0% | 0% | 0% |
+| medical | 75% | 25% | 5% | 0% | 0% | 0% |
+| sparse | 100% | 100% | 60% | 0% | 0% | 0% |
+| binary | 100% | 100% | 40% | 0% | 0% | 0% |
+| synthetic | 100% | 100% | 80% | 20% | 0% | 0% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -879,35 +889,37 @@ Only a fraction of the Fourier magnitudes (of the padded 128x128 spectrum) is me
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| full 100% | 190 | 0.59 | 0.84 | 40.84 | 702.29 |
-| lowpass 80% | 190 | 0.47 | 0.79 | 30.19 | 849.08 |
-| lowpass 60% | 190 | 0.12 | 0.65 | 24.61 | 954.72 |
-| lowpass 40% | 190 | 0.05 | 0.59 | 22.41 | 982.05 |
-| lowpass 20% | 190 | 0.02 | 0.49 | 20.12 | 990.31 |
-| highpass 80% | 190 | 0.00 | 0.13 | 9.05 | 1000.00 |
-| highpass 60% | 190 | 0.00 | 0.08 | 8.13 | 1000.00 |
-| highpass 40% | 190 | 0.00 | 0.06 | 7.55 | 1000.00 |
-| highpass 20% | 190 | 0.00 | 0.04 | 6.80 | 1000.00 |
-| random 80% | 190 | 0.24 | 0.66 | 28.42 | 932.31 |
-| random 60% | 190 | 0.05 | 0.40 | 20.63 | 981.69 |
-| random 40% | 190 | 0.02 | 0.25 | 17.13 | 652.28 |
-| random 20% | 190 | 0.00 | 0.15 | 13.48 | 212.86 |
+| full 100% | 190 | 58.9% | 0.842 | 40.8 | 702 |
+| lowpass 80% | 190 | 47.4% | 0.790 | 30.2 | 849 |
+| lowpass 60% | 190 | 12.1% | 0.646 | 24.6 | 955 |
+| lowpass 40% | 190 | 4.7% | 0.587 | 22.4 | 982 |
+| lowpass 20% | 190 | 1.6% | 0.489 | 20.1 | 990 |
+| highpass 80% | 190 | 0.0% | 0.127 | 9.1 | 1000 |
+| highpass 60% | 190 | 0.0% | 0.080 | 8.1 | 1000 |
+| highpass 40% | 190 | 0.0% | 0.061 | 7.6 | 1000 |
+| highpass 20% | 190 | 0.0% | 0.041 | 6.8 | 1000 |
+| random 80% | 190 | 24.2% | 0.657 | 28.4 | 932 |
+| random 60% | 190 | 4.7% | 0.396 | 20.6 | 982 |
+| random 40% | 190 | 2.1% | 0.251 | 17.1 | 652 |
+| random 20% | 190 | 0.0% | 0.150 | 13.5 | 213 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | full 100% | lowpass 80% | lowpass 60% | lowpass 40% | lowpass 20% | highpass 80% | highpass 60% | highpass 40% | highpass 20% | random 80% | random 60% | random 40% | random 20% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| smooth | 0.40 | 0.40 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.13 | 0.00 | 0.00 | 0.00 |
-| edges | 0.33 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.10 | 0.00 | 0.00 | 0.00 |
-| texture | 0.67 | 0.27 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 |
-| natural | 0.55 | 0.54 | 0.15 | 0.06 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.17 | 0.00 | 0.00 | 0.00 |
-| aerial | 0.50 | 0.50 | 0.10 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.30 | 0.00 | 0.00 | 0.00 |
-| medical | 0.75 | 0.65 | 0.25 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 |
-| sparse | 1.00 | 0.60 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.40 | 0.00 | 0.00 | 0.00 |
-| binary | 1.00 | 1.00 | 0.20 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.20 | 0.00 | 0.00 |
-| synthetic | 1.00 | 0.90 | 0.40 | 0.40 | 0.30 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.80 | 0.40 | 0.00 |
+| smooth | 40% | 40% | 13% | 0% | 0% | 0% | 0% | 0% | 0% | 13% | 0% | 0% | 0% |
+| edges | 33% | 20% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 10% | 0% | 0% | 0% |
+| texture | 67% | 27% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 20% | 0% | 0% | 0% |
+| natural | 55% | 54% | 15% | 6% | 0% | 0% | 0% | 0% | 0% | 17% | 0% | 0% | 0% |
+| aerial | 50% | 50% | 10% | 0% | 0% | 0% | 0% | 0% | 0% | 30% | 0% | 0% | 0% |
+| medical | 75% | 65% | 25% | 5% | 0% | 0% | 0% | 0% | 0% | 20% | 0% | 0% | 0% |
+| sparse | 100% | 60% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 40% | 0% | 0% | 0% |
+| binary | 100% | 100% | 20% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 20% | 0% | 0% |
+| synthetic | 100% | 90% | 40% | 40% | 30% | 0% | 0% | 0% | 0% | 100% | 80% | 40% | 0% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -1054,34 +1066,36 @@ Only a fraction of the Fourier magnitudes (of the padded 128x128 spectrum) is me
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| lowpass 80% | 190 | 0.00 | 0.35 | 18.12 | 424.78 |
-| lowpass 60% | 190 | 0.00 | 0.33 | 17.83 | 452.50 |
-| lowpass 40% | 190 | 0.00 | 0.33 | 17.68 | 464.35 |
-| lowpass 20% | 190 | 0.00 | 0.31 | 17.39 | 512.40 |
-| highpass 80% | 190 | 0.00 | 0.08 | 8.41 | 815.55 |
-| highpass 60% | 190 | 0.00 | 0.06 | 7.71 | 906.28 |
-| highpass 40% | 190 | 0.00 | 0.05 | 7.24 | 940.57 |
-| highpass 20% | 190 | 0.00 | 0.03 | 6.62 | 920.73 |
-| random 80% | 190 | 0.02 | 0.34 | 18.31 | 525.77 |
-| random 60% | 190 | 0.00 | 0.30 | 17.25 | 857.97 |
-| random 40% | 190 | 0.00 | 0.20 | 15.28 | 980.21 |
-| random 20% | 190 | 0.00 | 0.13 | 11.88 | 365.23 |
+| lowpass 80% | 190 | 0.0% | 0.348 | 18.1 | 425 |
+| lowpass 60% | 190 | 0.0% | 0.330 | 17.8 | 452 |
+| lowpass 40% | 190 | 0.0% | 0.327 | 17.7 | 464 |
+| lowpass 20% | 190 | 0.0% | 0.313 | 17.4 | 512 |
+| highpass 80% | 190 | 0.0% | 0.076 | 8.4 | 816 |
+| highpass 60% | 190 | 0.0% | 0.058 | 7.7 | 906 |
+| highpass 40% | 190 | 0.0% | 0.048 | 7.2 | 941 |
+| highpass 20% | 190 | 0.0% | 0.035 | 6.6 | 921 |
+| random 80% | 190 | 1.6% | 0.343 | 18.3 | 526 |
+| random 60% | 190 | 0.0% | 0.296 | 17.2 | 858 |
+| random 40% | 190 | 0.0% | 0.205 | 15.3 | 980 |
+| random 20% | 190 | 0.0% | 0.127 | 11.9 | 365 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | lowpass 80% | lowpass 60% | lowpass 40% | lowpass 20% | highpass 80% | highpass 60% | highpass 40% | highpass 20% | random 80% | random 60% | random 40% | random 20% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| smooth | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| edges | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| texture | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.03 | 0.00 | 0.00 | 0.00 |
-| natural | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| aerial | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| medical | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| sparse | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| binary | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| synthetic | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.20 | 0.00 | 0.00 | 0.00 |
+| smooth | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| edges | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| texture | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 3% | 0% | 0% | 0% |
+| natural | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| aerial | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| medical | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| sparse | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| binary | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| synthetic | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 20% | 0% | 0% | 0% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -1223,40 +1237,42 @@ Chosen: admm: lam = 300, rho = 1.0; tv: lam = 3000, rho = 10.0
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| random 60% hio | 190 | 0.05 | 0.40 | 20.63 | 981.69 |
-| random 60% admm | 190 | 0.11 | 0.45 | 23.49 | 909.96 |
-| random 60% tv | 190 | 0.08 | 0.48 | 24.24 | 954.44 |
-| random 40% hio | 190 | 0.02 | 0.25 | 17.13 | 652.28 |
-| random 40% admm | 190 | 0.07 | 0.31 | 19.86 | 820.94 |
-| random 40% tv | 190 | 0.06 | 0.39 | 21.79 | 964.16 |
-| random 20% hio | 190 | 0.00 | 0.15 | 13.48 | 212.86 |
-| random 20% admm | 190 | 0.01 | 0.17 | 13.89 | 470.02 |
-| random 20% tv | 190 | 0.02 | 0.18 | 12.70 | 1000.00 |
-| lowpass 40% hio | 190 | 0.05 | 0.59 | 22.41 | 982.05 |
-| lowpass 40% admm | 190 | 0.12 | 0.59 | 24.48 | 906.31 |
-| lowpass 40% tv | 190 | 0.08 | 0.61 | 25.50 | 954.96 |
-| lowpass 20% hio | 190 | 0.02 | 0.49 | 20.12 | 990.31 |
-| lowpass 20% admm | 190 | 0.08 | 0.53 | 22.72 | 914.84 |
-| lowpass 20% tv | 190 | 0.08 | 0.60 | 24.43 | 976.04 |
-| lowpass 10% hio | 190 | 0.01 | 0.40 | 18.91 | 989.17 |
-| lowpass 10% admm | 190 | 0.08 | 0.46 | 21.53 | 918.10 |
-| lowpass 10% tv | 190 | 0.08 | 0.57 | 23.45 | 977.96 |
+| random 60% hio | 190 | 4.7% | 0.396 | 20.6 | 982 |
+| random 60% admm | 190 | 10.5% | 0.452 | 23.5 | 910 |
+| random 60% tv | 190 | 7.9% | 0.483 | 24.2 | 954 |
+| random 40% hio | 190 | 2.1% | 0.251 | 17.1 | 652 |
+| random 40% admm | 190 | 6.8% | 0.309 | 19.9 | 821 |
+| random 40% tv | 190 | 5.8% | 0.394 | 21.8 | 964 |
+| random 20% hio | 190 | 0.0% | 0.150 | 13.5 | 213 |
+| random 20% admm | 190 | 0.5% | 0.168 | 13.9 | 470 |
+| random 20% tv | 190 | 1.6% | 0.177 | 12.7 | 1000 |
+| lowpass 40% hio | 190 | 4.7% | 0.587 | 22.4 | 982 |
+| lowpass 40% admm | 190 | 12.1% | 0.594 | 24.5 | 906 |
+| lowpass 40% tv | 190 | 7.9% | 0.613 | 25.5 | 955 |
+| lowpass 20% hio | 190 | 1.6% | 0.489 | 20.1 | 990 |
+| lowpass 20% admm | 190 | 7.9% | 0.526 | 22.7 | 915 |
+| lowpass 20% tv | 190 | 7.9% | 0.598 | 24.4 | 976 |
+| lowpass 10% hio | 190 | 0.5% | 0.404 | 18.9 | 989 |
+| lowpass 10% admm | 190 | 7.9% | 0.462 | 21.5 | 918 |
+| lowpass 10% tv | 190 | 7.9% | 0.566 | 23.4 | 978 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | random 60% hio | random 60% admm | random 60% tv | random 40% hio | random 40% admm | random 40% tv | random 20% hio | random 20% admm | random 20% tv | lowpass 40% hio | lowpass 40% admm | lowpass 40% tv | lowpass 20% hio | lowpass 20% admm | lowpass 20% tv | lowpass 10% hio | lowpass 10% admm | lowpass 10% tv |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| smooth | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| edges | 0.00 | 0.17 | 0.00 | 0.00 | 0.07 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.17 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| texture | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| natural | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.06 | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| aerial | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| medical | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.05 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| sparse | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| binary | 0.20 | 1.00 | 1.00 | 0.00 | 0.60 | 0.40 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 |
-| synthetic | 0.80 | 1.00 | 1.00 | 0.40 | 0.80 | 0.90 | 0.00 | 0.10 | 0.30 | 0.40 | 1.00 | 1.00 | 0.30 | 1.00 | 1.00 | 0.10 | 1.00 | 1.00 |
+| smooth | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| edges | 0% | 17% | 0% | 0% | 7% | 0% | 0% | 0% | 0% | 0% | 17% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| texture | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| natural | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 6% | 3% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| aerial | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| medical | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 5% | 5% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| sparse | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| binary | 20% | 100% | 100% | 0% | 60% | 40% | 0% | 0% | 0% | 0% | 100% | 100% | 0% | 100% | 100% | 0% | 100% | 100% |
+| synthetic | 80% | 100% | 100% | 40% | 80% | 90% | 0% | 10% | 30% | 40% | 100% | 100% | 30% | 100% | 100% | 10% | 100% | 100% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
@@ -1400,25 +1416,27 @@ The complete magnitude is measured (100%), same parameters as in E5.
 
 **Results over all images**
 
-| condition | runs | success_rate | mean_ssim | mean_psnr_dB | mean_iters |
+| condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
-| HIO | 190 | 0.59 | 0.84 | 40.84 | 702.29 |
-| ADMM | 190 | 0.45 | 0.79 | 35.45 | 818.16 |
-| TV | 190 | 0.08 | 0.61 | 26.52 | 928.36 |
+| HIO | 190 | 58.9% | 0.842 | 40.8 | 702 |
+| ADMM | 190 | 44.7% | 0.789 | 35.4 | 818 |
+| TV | 190 | 7.9% | 0.613 | 26.5 | 928 |
+
+*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are averages over all the runs, the failed ones included (they are quality scores, not success rates).*
 
 **Success rate by image category**
 
 | category | HIO | ADMM | TV |
 |---|---|---|---|
-| smooth | 0.40 | 0.20 | 0.00 |
-| edges | 0.33 | 0.43 | 0.00 |
-| texture | 0.67 | 0.40 | 0.00 |
-| natural | 0.55 | 0.42 | 0.00 |
-| aerial | 0.50 | 0.40 | 0.00 |
-| medical | 0.75 | 0.40 | 0.00 |
-| sparse | 1.00 | 0.60 | 0.00 |
-| binary | 1.00 | 1.00 | 1.00 |
-| synthetic | 1.00 | 1.00 | 1.00 |
+| smooth | 40% | 20% | 0% |
+| edges | 33% | 43% | 0% |
+| texture | 67% | 40% | 0% |
+| natural | 55% | 42% | 0% |
+| aerial | 50% | 40% | 0% |
+| medical | 75% | 40% | 0% |
+| sparse | 100% | 60% | 0% |
+| binary | 100% | 100% | 100% |
+| synthetic | 100% | 100% | 100% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 

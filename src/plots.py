@@ -124,7 +124,7 @@ def plot_recon_grid(runs, rows, cols, originals=None, save=None, size=1.7):
     plt.show()
 
 
-def plot_sheet(originals, results, columns, save, tile=1.15):
+def plot_sheet(originals, results, columns, save, tile=1.15, font=6, dpi=110):
     """One row per image: the original, then the reconstruction for every column.
     The SSIM is written above each picture, red = failed (below the success threshold).
     originals : dict image name -> original image
@@ -135,9 +135,9 @@ def plot_sheet(originals, results, columns, save, tile=1.15):
                              figsize=(tile * (len(columns) + 1), tile * 1.25 * len(names)), squeeze=False)
     for i, name in enumerate(names):
         axes[i, 0].imshow(originals[name], cmap="gray", vmin=0, vmax=1)
-        axes[i, 0].set_ylabel(name, fontsize=7)
+        axes[i, 0].set_ylabel(name, fontsize=font + 1)
         if i == 0:
-            axes[i, 0].set_title("original", fontsize=6)
+            axes[i, 0].set_title("original\n(numbers = SSIM)", fontsize=font)
         for j, col in enumerate(columns):
             rec, ssim = results[(name, col)]
             ax = axes[i, j + 1]
@@ -145,10 +145,10 @@ def plot_sheet(originals, results, columns, save, tile=1.15):
             title = f"{ssim:.2f}"
             if i == 0:
                 title = col.replace(" ", "\n") + "\n" + title
-            ax.set_title(title, fontsize=6, color="green" if ssim >= SUCCESS_SSIM else "red")
+            ax.set_title(title, fontsize=font, color="green" if ssim >= SUCCESS_SSIM else "red")
     for ax in axes.ravel():
         ax.set_xticks([])
         ax.set_yticks([])
     plt.tight_layout(pad=0.3)
-    plt.savefig(save, dpi=110)
+    plt.savefig(save, dpi=dpi)
     plt.close()

@@ -118,12 +118,20 @@ def section(spec, notes):
     if spec.get("extra"):
         out += [spec["extra"], ""]
 
-    overall = df.groupby("label").agg(runs=("ssim", "size"), success_rate=("success", "mean"), mean_ssim=("ssim", "mean"),
-                                      mean_psnr_dB=("psnr", "mean"), mean_iters=("iters", "mean")).loc[order]
-    overall.index.name = "condition"
-    out += ["**Results over all images**", "", md_table(overall), ""]
+    overall = df.groupby("label").agg(runs=("ssim", "size"), success=("success", "mean"), ssim=("ssim", "mean"),
+                                      psnr=("psnr", "mean"), iters=("iters", "mean")).loc[order]
+    shown = pd.DataFrame({"runs": overall.runs,
+                          "success rate (SSIM >= 0.9)": [f"{v * 100:.1f}%" for v in overall.success],
+                          "mean SSIM": [f"{v:.3f}" for v in overall.ssim],
+                          "mean PSNR (dB)": [f"{v:.1f}" for v in overall.psnr],
+                          "mean iterations": [f"{v:.0f}" for v in overall.iters]})
+    shown.index.name = "condition"
+    out += ["**Results over all images**", "", md_table(shown), "",
+            "*runs = images x seeds. The success rate is the share of runs with SSIM >= 0.9. Mean SSIM, PSNR and iterations are "
+            "averages over all the runs, the failed ones included (they are quality scores, not success rates).*", ""]
 
     bycat = df.pivot_table(index="category", columns="label", values="success")[order].loc[list(CATEGORIES)]
+    bycat = bycat.apply(lambda col: [f"{v * 100:.0f}%" for v in col])
     out += ["**Success rate by image category**", "", md_table(bycat), ""]
 
     status = df.groupby(["label", "image"]).ssim.apply(condition_status).unstack(0)
