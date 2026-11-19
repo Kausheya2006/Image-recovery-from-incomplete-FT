@@ -10,11 +10,59 @@ E3,aerial,none,3.0,fail,,
 E3,aerial,support,1.0,fail,,
 E3,aerial,support,1.5,fail,,
 E3,aerial,support,2.0,ambiguous,,
-E3,aerial,support,3.0,ambiguous,,
+E3,aerial,support,3.0,fail,,
 E3,aerial,support + non-neg,1.0,fail,,
 E3,aerial,support + non-neg,1.5,fail,,
 E3,aerial,support + non-neg,2.0,success,,
 E3,aerial,support + non-neg,3.0,success,,
+E3,aerial_2_2_01,non-neg,1.0,fail,,
+E3,aerial_2_2_01,non-neg,1.5,fail,,
+E3,aerial_2_2_01,non-neg,2.0,fail,,
+E3,aerial_2_2_01,non-neg,3.0,fail,,
+E3,aerial_2_2_01,none,1.0,fail,,
+E3,aerial_2_2_01,none,1.5,fail,,
+E3,aerial_2_2_01,none,2.0,fail,,
+E3,aerial_2_2_01,none,3.0,fail,,
+E3,aerial_2_2_01,support,1.0,fail,,
+E3,aerial_2_2_01,support,1.5,fail,,
+E3,aerial_2_2_01,support,2.0,fail,,
+E3,aerial_2_2_01,support,3.0,fail,,
+E3,aerial_2_2_01,support + non-neg,1.0,fail,,
+E3,aerial_2_2_01,support + non-neg,1.5,fail,,
+E3,aerial_2_2_01,support + non-neg,2.0,degraded,,
+E3,aerial_2_2_01,support + non-neg,3.0,ambiguous,,
+E3,airplane,non-neg,1.0,fail,,
+E3,airplane,non-neg,1.5,fail,,
+E3,airplane,non-neg,2.0,fail,,
+E3,airplane,non-neg,3.0,fail,,
+E3,airplane,none,1.0,fail,,
+E3,airplane,none,1.5,fail,,
+E3,airplane,none,2.0,fail,,
+E3,airplane,none,3.0,fail,,
+E3,airplane,support,1.0,fail,,
+E3,airplane,support,1.5,fail,,
+E3,airplane,support,2.0,fail,,
+E3,airplane,support,3.0,fail,,
+E3,airplane,support + non-neg,1.0,fail,,
+E3,airplane,support + non-neg,1.5,fail,,
+E3,airplane,support + non-neg,2.0,ambiguous,,
+E3,airplane,support + non-neg,3.0,ambiguous,,
+E3,astronaut,non-neg,1.0,fail,,
+E3,astronaut,non-neg,1.5,fail,,
+E3,astronaut,non-neg,2.0,fail,,
+E3,astronaut,non-neg,3.0,fail,,
+E3,astronaut,none,1.0,fail,,
+E3,astronaut,none,1.5,fail,,
+E3,astronaut,none,2.0,fail,,
+E3,astronaut,none,3.0,fail,,
+E3,astronaut,support,1.0,fail,,
+E3,astronaut,support,1.5,fail,,
+E3,astronaut,support,2.0,ambiguous,,
+E3,astronaut,support,3.0,fail,,
+E3,astronaut,support + non-neg,1.0,fail,,
+E3,astronaut,support + non-neg,1.5,fail,,
+E3,astronaut,support + non-neg,2.0,ambiguous,,
+E3,astronaut,support + non-neg,3.0,success,,
 E3,baboon,non-neg,1.0,fail,,
 E3,baboon,non-neg,1.5,fail,,
 E3,baboon,non-neg,2.0,fail,,
@@ -26,11 +74,27 @@ E3,baboon,none,3.0,fail,,
 E3,baboon,support,1.0,fail,,
 E3,baboon,support,1.5,fail,,
 E3,baboon,support,2.0,fail,,
-E3,baboon,support,3.0,ambiguous,,
+E3,baboon,support,3.0,fail,,
 E3,baboon,support + non-neg,1.0,fail,,
 E3,baboon,support + non-neg,1.5,fail,,
 E3,baboon,support + non-neg,2.0,fail,,
 E3,baboon,support + non-neg,3.0,ambiguous,,
+E3,brick,non-neg,1.0,fail,,
+E3,brick,non-neg,1.5,fail,,
+E3,brick,non-neg,2.0,fail,,
+E3,brick,non-neg,3.0,fail,,
+E3,brick,none,1.0,fail,,
+E3,brick,none,1.5,fail,,
+E3,brick,none,2.0,fail,,
+E3,brick,none,3.0,fail,,
+E3,brick,support,1.0,fail,,
+E3,brick,support,1.5,fail,,
+E3,brick,support,2.0,ambiguous,,
+E3,brick,support,3.0,fail,,
+E3,brick,support + non-neg,1.0,fail,,
+E3,brick,support + non-neg,1.5,fail,,
+E3,brick,support + non-neg,2.0,ambiguous,,
+E3,brick,support + non-neg,3.0,success,,
 E3,cameraman,non-neg,1.0,fail,,
 E3,cameraman,non-neg,1.5,fail,,
 E3,cameraman,non-neg,2.0,fail,,
@@ -42,11 +106,91 @@ E3,cameraman,none,3.0,fail,,
 E3,cameraman,support,1.0,fail,,
 E3,cameraman,support,1.5,fail,,
 E3,cameraman,support,2.0,ambiguous,,
-E3,cameraman,support,3.0,ambiguous,,
+E3,cameraman,support,3.0,fail,,
 E3,cameraman,support + non-neg,1.0,fail,,
 E3,cameraman,support + non-neg,1.5,fail,,
 E3,cameraman,support + non-neg,2.0,success,,
 E3,cameraman,support + non-neg,3.0,success,,
+E3,cat,non-neg,1.0,fail,,
+E3,cat,non-neg,1.5,fail,,
+E3,cat,non-neg,2.0,fail,,
+E3,cat,non-neg,3.0,fail,,
+E3,cat,none,1.0,fail,,
+E3,cat,none,1.5,fail,,
+E3,cat,none,2.0,fail,,
+E3,cat,none,3.0,fail,,
+E3,cat,support,1.0,fail,,
+E3,cat,support,1.5,fail,,
+E3,cat,support,2.0,ambiguous,,
+E3,cat,support,3.0,fail,,
+E3,cat,support + non-neg,1.0,fail,,
+E3,cat,support + non-neg,1.5,fail,,
+E3,cat,support + non-neg,2.0,success,,
+E3,cat,support + non-neg,3.0,success,,
+E3,cell,non-neg,1.0,fail,,
+E3,cell,non-neg,1.5,fail,,
+E3,cell,non-neg,2.0,fail,,
+E3,cell,non-neg,3.0,fail,,
+E3,cell,none,1.0,fail,,
+E3,cell,none,1.5,fail,,
+E3,cell,none,2.0,fail,,
+E3,cell,none,3.0,fail,,
+E3,cell,support,1.0,fail,,
+E3,cell,support,1.5,fail,,
+E3,cell,support,2.0,fail,,
+E3,cell,support,3.0,fail,,
+E3,cell,support + non-neg,1.0,fail,,
+E3,cell,support + non-neg,1.5,fail,,
+E3,cell,support + non-neg,2.0,ambiguous,,
+E3,cell,support + non-neg,3.0,ambiguous,,
+E3,chemical_plant,non-neg,1.0,fail,,
+E3,chemical_plant,non-neg,1.5,fail,,
+E3,chemical_plant,non-neg,2.0,fail,,
+E3,chemical_plant,non-neg,3.0,fail,,
+E3,chemical_plant,none,1.0,fail,,
+E3,chemical_plant,none,1.5,fail,,
+E3,chemical_plant,none,2.0,fail,,
+E3,chemical_plant,none,3.0,fail,,
+E3,chemical_plant,support,1.0,fail,,
+E3,chemical_plant,support,1.5,fail,,
+E3,chemical_plant,support,2.0,fail,,
+E3,chemical_plant,support,3.0,fail,,
+E3,chemical_plant,support + non-neg,1.0,fail,,
+E3,chemical_plant,support + non-neg,1.5,fail,,
+E3,chemical_plant,support + non-neg,2.0,fail,,
+E3,chemical_plant,support + non-neg,3.0,fail,,
+E3,clock,non-neg,1.0,fail,,
+E3,clock,non-neg,1.5,fail,,
+E3,clock,non-neg,2.0,fail,,
+E3,clock,non-neg,3.0,fail,,
+E3,clock,none,1.0,fail,,
+E3,clock,none,1.5,fail,,
+E3,clock,none,2.0,fail,,
+E3,clock,none,3.0,fail,,
+E3,clock,support,1.0,fail,,
+E3,clock,support,1.5,fail,,
+E3,clock,support,2.0,fail,,
+E3,clock,support,3.0,fail,,
+E3,clock,support + non-neg,1.0,fail,,
+E3,clock,support + non-neg,1.5,fail,,
+E3,clock,support + non-neg,2.0,degraded,,
+E3,clock,support + non-neg,3.0,ambiguous,,
+E3,coffee,non-neg,1.0,fail,,
+E3,coffee,non-neg,1.5,fail,,
+E3,coffee,non-neg,2.0,fail,,
+E3,coffee,non-neg,3.0,fail,,
+E3,coffee,none,1.0,fail,,
+E3,coffee,none,1.5,fail,,
+E3,coffee,none,2.0,fail,,
+E3,coffee,none,3.0,fail,,
+E3,coffee,support,1.0,fail,,
+E3,coffee,support,1.5,fail,,
+E3,coffee,support,2.0,ambiguous,,
+E3,coffee,support,3.0,fail,,
+E3,coffee,support + non-neg,1.0,fail,,
+E3,coffee,support + non-neg,1.5,fail,,
+E3,coffee,support + non-neg,2.0,success,,
+E3,coffee,support + non-neg,3.0,success,,
 E3,coins,non-neg,1.0,fail,,
 E3,coins,non-neg,1.5,fail,,
 E3,coins,non-neg,2.0,fail,,
@@ -62,7 +206,23 @@ E3,coins,support,3.0,fail,,
 E3,coins,support + non-neg,1.0,fail,,
 E3,coins,support + non-neg,1.5,fail,,
 E3,coins,support + non-neg,2.0,degraded,,
-E3,coins,support + non-neg,3.0,ambiguous,,
+E3,coins,support + non-neg,3.0,success,,
+E3,couple,non-neg,1.0,fail,,
+E3,couple,non-neg,1.5,fail,,
+E3,couple,non-neg,2.0,fail,,
+E3,couple,non-neg,3.0,fail,,
+E3,couple,none,1.0,fail,,
+E3,couple,none,1.5,fail,,
+E3,couple,none,2.0,fail,,
+E3,couple,none,3.0,fail,,
+E3,couple,support,1.0,fail,,
+E3,couple,support,1.5,fail,,
+E3,couple,support,2.0,ambiguous,,
+E3,couple,support,3.0,fail,,
+E3,couple,support + non-neg,1.0,fail,,
+E3,couple,support + non-neg,1.5,fail,,
+E3,couple,support + non-neg,2.0,success,,
+E3,couple,support + non-neg,3.0,success,,
 E3,disc,non-neg,1.0,fail,,
 E3,disc,non-neg,1.5,fail,,
 E3,disc,non-neg,2.0,fail,,
@@ -79,6 +239,38 @@ E3,disc,support + non-neg,1.0,fail,,
 E3,disc,support + non-neg,1.5,success,,
 E3,disc,support + non-neg,2.0,success,,
 E3,disc,support + non-neg,3.0,success,,
+E3,grass,non-neg,1.0,fail,,
+E3,grass,non-neg,1.5,fail,,
+E3,grass,non-neg,2.0,fail,,
+E3,grass,non-neg,3.0,fail,,
+E3,grass,none,1.0,fail,,
+E3,grass,none,1.5,fail,,
+E3,grass,none,2.0,fail,,
+E3,grass,none,3.0,fail,,
+E3,grass,support,1.0,fail,,
+E3,grass,support,1.5,fail,,
+E3,grass,support,2.0,ambiguous,,
+E3,grass,support,3.0,fail,,
+E3,grass,support + non-neg,1.0,fail,,
+E3,grass,support + non-neg,1.5,fail,,
+E3,grass,support + non-neg,2.0,success,,
+E3,grass,support + non-neg,3.0,success,,
+E3,gravel,non-neg,1.0,fail,,
+E3,gravel,non-neg,1.5,fail,,
+E3,gravel,non-neg,2.0,fail,,
+E3,gravel,non-neg,3.0,fail,,
+E3,gravel,none,1.0,fail,,
+E3,gravel,none,1.5,fail,,
+E3,gravel,none,2.0,fail,,
+E3,gravel,none,3.0,fail,,
+E3,gravel,support,1.0,fail,,
+E3,gravel,support,1.5,fail,,
+E3,gravel,support,2.0,ambiguous,,
+E3,gravel,support,3.0,fail,,
+E3,gravel,support + non-neg,1.0,fail,,
+E3,gravel,support + non-neg,1.5,fail,,
+E3,gravel,support + non-neg,2.0,success,,
+E3,gravel,support + non-neg,3.0,success,,
 E3,horse,non-neg,1.0,fail,,
 E3,horse,non-neg,1.5,fail,,
 E3,horse,non-neg,2.0,fail,,
@@ -90,7 +282,7 @@ E3,horse,none,3.0,fail,,
 E3,horse,support,1.0,fail,,
 E3,horse,support,1.5,fail,,
 E3,horse,support,2.0,fail,,
-E3,horse,support,3.0,ambiguous,,
+E3,horse,support,3.0,fail,,
 E3,horse,support + non-neg,1.0,fail,,
 E3,horse,support + non-neg,1.5,ambiguous,,
 E3,horse,support + non-neg,2.0,success,,
@@ -106,11 +298,59 @@ E3,house,none,3.0,fail,,
 E3,house,support,1.0,fail,,
 E3,house,support,1.5,fail,,
 E3,house,support,2.0,ambiguous,,
-E3,house,support,3.0,ambiguous,,
+E3,house,support,3.0,fail,,
 E3,house,support + non-neg,1.0,fail,,
 E3,house,support + non-neg,1.5,fail,,
-E3,house,support + non-neg,2.0,ambiguous,,
+E3,house,support + non-neg,2.0,success,,
 E3,house,support + non-neg,3.0,success,,
+E3,hubble,non-neg,1.0,fail,,
+E3,hubble,non-neg,1.5,fail,,
+E3,hubble,non-neg,2.0,fail,,
+E3,hubble,non-neg,3.0,fail,,
+E3,hubble,none,1.0,fail,,
+E3,hubble,none,1.5,fail,,
+E3,hubble,none,2.0,fail,,
+E3,hubble,none,3.0,fail,,
+E3,hubble,support,1.0,fail,,
+E3,hubble,support,1.5,fail,,
+E3,hubble,support,2.0,fail,,
+E3,hubble,support,3.0,fail,,
+E3,hubble,support + non-neg,1.0,fail,,
+E3,hubble,support + non-neg,1.5,fail,,
+E3,hubble,support + non-neg,2.0,success,,
+E3,hubble,support + non-neg,3.0,success,,
+E3,ihc,non-neg,1.0,fail,,
+E3,ihc,non-neg,1.5,fail,,
+E3,ihc,non-neg,2.0,fail,,
+E3,ihc,non-neg,3.0,fail,,
+E3,ihc,none,1.0,fail,,
+E3,ihc,none,1.5,fail,,
+E3,ihc,none,2.0,fail,,
+E3,ihc,none,3.0,fail,,
+E3,ihc,support,1.0,fail,,
+E3,ihc,support,1.5,fail,,
+E3,ihc,support,2.0,ambiguous,,
+E3,ihc,support,3.0,fail,,
+E3,ihc,support + non-neg,1.0,fail,,
+E3,ihc,support + non-neg,1.5,degraded,,
+E3,ihc,support + non-neg,2.0,success,,
+E3,ihc,support + non-neg,3.0,success,,
+E3,jelly_beans,non-neg,1.0,fail,,
+E3,jelly_beans,non-neg,1.5,fail,,
+E3,jelly_beans,non-neg,2.0,fail,,
+E3,jelly_beans,non-neg,3.0,fail,,
+E3,jelly_beans,none,1.0,fail,,
+E3,jelly_beans,none,1.5,fail,,
+E3,jelly_beans,none,2.0,fail,,
+E3,jelly_beans,none,3.0,fail,,
+E3,jelly_beans,support,1.0,fail,,
+E3,jelly_beans,support,1.5,fail,,
+E3,jelly_beans,support,2.0,fail,,
+E3,jelly_beans,support,3.0,fail,,
+E3,jelly_beans,support + non-neg,1.0,fail,,
+E3,jelly_beans,support + non-neg,1.5,fail,,
+E3,jelly_beans,support + non-neg,2.0,degraded,,
+E3,jelly_beans,support + non-neg,3.0,degraded,,
 E3,letter_F,non-neg,1.0,fail,,
 E3,letter_F,non-neg,1.5,fail,,
 E3,letter_F,non-neg,2.0,degraded,,
@@ -127,6 +367,86 @@ E3,letter_F,support + non-neg,1.0,fail,,
 E3,letter_F,support + non-neg,1.5,ambiguous,,
 E3,letter_F,support + non-neg,2.0,success,,
 E3,letter_F,support + non-neg,3.0,success,,
+E3,microaneurysms,non-neg,1.0,fail,,
+E3,microaneurysms,non-neg,1.5,fail,,
+E3,microaneurysms,non-neg,2.0,fail,,
+E3,microaneurysms,non-neg,3.0,fail,,
+E3,microaneurysms,none,1.0,fail,,
+E3,microaneurysms,none,1.5,fail,,
+E3,microaneurysms,none,2.0,fail,,
+E3,microaneurysms,none,3.0,fail,,
+E3,microaneurysms,support,1.0,fail,,
+E3,microaneurysms,support,1.5,fail,,
+E3,microaneurysms,support,2.0,ambiguous,,
+E3,microaneurysms,support,3.0,fail,,
+E3,microaneurysms,support + non-neg,1.0,fail,,
+E3,microaneurysms,support + non-neg,1.5,degraded,,
+E3,microaneurysms,support + non-neg,2.0,success,,
+E3,microaneurysms,support + non-neg,3.0,success,,
+E3,moon,non-neg,1.0,fail,,
+E3,moon,non-neg,1.5,fail,,
+E3,moon,non-neg,2.0,fail,,
+E3,moon,non-neg,3.0,fail,,
+E3,moon,none,1.0,fail,,
+E3,moon,none,1.5,fail,,
+E3,moon,none,2.0,fail,,
+E3,moon,none,3.0,fail,,
+E3,moon,support,1.0,fail,,
+E3,moon,support,1.5,fail,,
+E3,moon,support,2.0,ambiguous,,
+E3,moon,support,3.0,fail,,
+E3,moon,support + non-neg,1.0,fail,,
+E3,moon,support + non-neg,1.5,fail,,
+E3,moon,support + non-neg,2.0,ambiguous,,
+E3,moon,support + non-neg,3.0,success,,
+E3,moon_surface,non-neg,1.0,fail,,
+E3,moon_surface,non-neg,1.5,fail,,
+E3,moon_surface,non-neg,2.0,fail,,
+E3,moon_surface,non-neg,3.0,fail,,
+E3,moon_surface,none,1.0,fail,,
+E3,moon_surface,none,1.5,fail,,
+E3,moon_surface,none,2.0,fail,,
+E3,moon_surface,none,3.0,fail,,
+E3,moon_surface,support,1.0,fail,,
+E3,moon_surface,support,1.5,fail,,
+E3,moon_surface,support,2.0,ambiguous,,
+E3,moon_surface,support,3.0,fail,,
+E3,moon_surface,support + non-neg,1.0,fail,,
+E3,moon_surface,support + non-neg,1.5,fail,,
+E3,moon_surface,support + non-neg,2.0,success,,
+E3,moon_surface,support + non-neg,3.0,success,,
+E3,page,non-neg,1.0,fail,,
+E3,page,non-neg,1.5,fail,,
+E3,page,non-neg,2.0,fail,,
+E3,page,non-neg,3.0,fail,,
+E3,page,none,1.0,fail,,
+E3,page,none,1.5,fail,,
+E3,page,none,2.0,fail,,
+E3,page,none,3.0,fail,,
+E3,page,support,1.0,fail,,
+E3,page,support,1.5,fail,,
+E3,page,support,2.0,fail,,
+E3,page,support,3.0,fail,,
+E3,page,support + non-neg,1.0,fail,,
+E3,page,support + non-neg,1.5,fail,,
+E3,page,support + non-neg,2.0,degraded,,
+E3,page,support + non-neg,3.0,success,,
+E3,peppers,non-neg,1.0,fail,,
+E3,peppers,non-neg,1.5,fail,,
+E3,peppers,non-neg,2.0,fail,,
+E3,peppers,non-neg,3.0,fail,,
+E3,peppers,none,1.0,fail,,
+E3,peppers,none,1.5,fail,,
+E3,peppers,none,2.0,fail,,
+E3,peppers,none,3.0,fail,,
+E3,peppers,support,1.0,fail,,
+E3,peppers,support,1.5,fail,,
+E3,peppers,support,2.0,ambiguous,,
+E3,peppers,support,3.0,fail,,
+E3,peppers,support + non-neg,1.0,fail,,
+E3,peppers,support + non-neg,1.5,fail,,
+E3,peppers,support + non-neg,2.0,success,,
+E3,peppers,support + non-neg,3.0,success,,
 E3,phantom,non-neg,1.0,fail,,
 E3,phantom,non-neg,1.5,fail,,
 E3,phantom,non-neg,2.0,fail,,
@@ -143,6 +463,150 @@ E3,phantom,support + non-neg,1.0,fail,,
 E3,phantom,support + non-neg,1.5,fail,,
 E3,phantom,support + non-neg,2.0,degraded,,
 E3,phantom,support + non-neg,3.0,degraded,,
+E3,retina,non-neg,1.0,fail,,
+E3,retina,non-neg,1.5,fail,,
+E3,retina,non-neg,2.0,fail,,
+E3,retina,non-neg,3.0,fail,,
+E3,retina,none,1.0,fail,,
+E3,retina,none,1.5,fail,,
+E3,retina,none,2.0,fail,,
+E3,retina,none,3.0,fail,,
+E3,retina,support,1.0,fail,,
+E3,retina,support,1.5,fail,,
+E3,retina,support,2.0,fail,,
+E3,retina,support,3.0,fail,,
+E3,retina,support + non-neg,1.0,fail,,
+E3,retina,support + non-neg,1.5,degraded,,
+E3,retina,support + non-neg,2.0,ambiguous,,
+E3,retina,support + non-neg,3.0,success,,
+E3,rocket,non-neg,1.0,fail,,
+E3,rocket,non-neg,1.5,fail,,
+E3,rocket,non-neg,2.0,fail,,
+E3,rocket,non-neg,3.0,fail,,
+E3,rocket,none,1.0,fail,,
+E3,rocket,none,1.5,fail,,
+E3,rocket,none,2.0,fail,,
+E3,rocket,none,3.0,fail,,
+E3,rocket,support,1.0,fail,,
+E3,rocket,support,1.5,fail,,
+E3,rocket,support,2.0,fail,,
+E3,rocket,support,3.0,fail,,
+E3,rocket,support + non-neg,1.0,fail,,
+E3,rocket,support + non-neg,1.5,fail,,
+E3,rocket,support + non-neg,2.0,degraded,,
+E3,rocket,support + non-neg,3.0,ambiguous,,
+E3,sailboat,non-neg,1.0,fail,,
+E3,sailboat,non-neg,1.5,fail,,
+E3,sailboat,non-neg,2.0,fail,,
+E3,sailboat,non-neg,3.0,fail,,
+E3,sailboat,none,1.0,fail,,
+E3,sailboat,none,1.5,fail,,
+E3,sailboat,none,2.0,fail,,
+E3,sailboat,none,3.0,fail,,
+E3,sailboat,support,1.0,fail,,
+E3,sailboat,support,1.5,fail,,
+E3,sailboat,support,2.0,fail,,
+E3,sailboat,support,3.0,fail,,
+E3,sailboat,support + non-neg,1.0,fail,,
+E3,sailboat,support + non-neg,1.5,fail,,
+E3,sailboat,support + non-neg,2.0,ambiguous,,
+E3,sailboat,support + non-neg,3.0,success,,
+E3,splash,non-neg,1.0,fail,,
+E3,splash,non-neg,1.5,fail,,
+E3,splash,non-neg,2.0,fail,,
+E3,splash,non-neg,3.0,fail,,
+E3,splash,none,1.0,fail,,
+E3,splash,none,1.5,fail,,
+E3,splash,none,2.0,fail,,
+E3,splash,none,3.0,fail,,
+E3,splash,support,1.0,fail,,
+E3,splash,support,1.5,fail,,
+E3,splash,support,2.0,fail,,
+E3,splash,support,3.0,fail,,
+E3,splash,support + non-neg,1.0,fail,,
+E3,splash,support + non-neg,1.5,fail,,
+E3,splash,support + non-neg,2.0,fail,,
+E3,splash,support + non-neg,3.0,fail,,
+E3,stream_bridge,non-neg,1.0,fail,,
+E3,stream_bridge,non-neg,1.5,fail,,
+E3,stream_bridge,non-neg,2.0,fail,,
+E3,stream_bridge,non-neg,3.0,fail,,
+E3,stream_bridge,none,1.0,fail,,
+E3,stream_bridge,none,1.5,fail,,
+E3,stream_bridge,none,2.0,fail,,
+E3,stream_bridge,none,3.0,fail,,
+E3,stream_bridge,support,1.0,fail,,
+E3,stream_bridge,support,1.5,fail,,
+E3,stream_bridge,support,2.0,fail,,
+E3,stream_bridge,support,3.0,fail,,
+E3,stream_bridge,support + non-neg,1.0,fail,,
+E3,stream_bridge,support + non-neg,1.5,fail,,
+E3,stream_bridge,support + non-neg,2.0,ambiguous,,
+E3,stream_bridge,support + non-neg,3.0,success,,
+E3,text,non-neg,1.0,fail,,
+E3,text,non-neg,1.5,fail,,
+E3,text,non-neg,2.0,fail,,
+E3,text,non-neg,3.0,fail,,
+E3,text,none,1.0,fail,,
+E3,text,none,1.5,fail,,
+E3,text,none,2.0,fail,,
+E3,text,none,3.0,fail,,
+E3,text,support,1.0,fail,,
+E3,text,support,1.5,fail,,
+E3,text,support,2.0,fail,,
+E3,text,support,3.0,fail,,
+E3,text,support + non-neg,1.0,fail,,
+E3,text,support + non-neg,1.5,fail,,
+E3,text,support + non-neg,2.0,success,,
+E3,text,support + non-neg,3.0,success,,
+E3,texture_1_1_01,non-neg,1.0,fail,,
+E3,texture_1_1_01,non-neg,1.5,fail,,
+E3,texture_1_1_01,non-neg,2.0,fail,,
+E3,texture_1_1_01,non-neg,3.0,fail,,
+E3,texture_1_1_01,none,1.0,fail,,
+E3,texture_1_1_01,none,1.5,fail,,
+E3,texture_1_1_01,none,2.0,fail,,
+E3,texture_1_1_01,none,3.0,fail,,
+E3,texture_1_1_01,support,1.0,fail,,
+E3,texture_1_1_01,support,1.5,fail,,
+E3,texture_1_1_01,support,2.0,fail,,
+E3,texture_1_1_01,support,3.0,fail,,
+E3,texture_1_1_01,support + non-neg,1.0,fail,,
+E3,texture_1_1_01,support + non-neg,1.5,fail,,
+E3,texture_1_1_01,support + non-neg,2.0,success,,
+E3,texture_1_1_01,support + non-neg,3.0,success,,
+E3,texture_1_4_01,non-neg,1.0,fail,,
+E3,texture_1_4_01,non-neg,1.5,fail,,
+E3,texture_1_4_01,non-neg,2.0,fail,,
+E3,texture_1_4_01,non-neg,3.0,fail,,
+E3,texture_1_4_01,none,1.0,fail,,
+E3,texture_1_4_01,none,1.5,fail,,
+E3,texture_1_4_01,none,2.0,fail,,
+E3,texture_1_4_01,none,3.0,fail,,
+E3,texture_1_4_01,support,1.0,fail,,
+E3,texture_1_4_01,support,1.5,fail,,
+E3,texture_1_4_01,support,2.0,fail,,
+E3,texture_1_4_01,support,3.0,fail,,
+E3,texture_1_4_01,support + non-neg,1.0,fail,,
+E3,texture_1_4_01,support + non-neg,1.5,fail,,
+E3,texture_1_4_01,support + non-neg,2.0,fail,,
+E3,texture_1_4_01,support + non-neg,3.0,degraded,,
+E3,texture_1_5_02,non-neg,1.0,degraded,,
+E3,texture_1_5_02,non-neg,1.5,fail,,
+E3,texture_1_5_02,non-neg,2.0,fail,,
+E3,texture_1_5_02,non-neg,3.0,fail,,
+E3,texture_1_5_02,none,1.0,degraded,,
+E3,texture_1_5_02,none,1.5,fail,,
+E3,texture_1_5_02,none,2.0,fail,,
+E3,texture_1_5_02,none,3.0,fail,,
+E3,texture_1_5_02,support,1.0,degraded,,
+E3,texture_1_5_02,support,1.5,fail,,
+E3,texture_1_5_02,support,2.0,fail,,
+E3,texture_1_5_02,support,3.0,fail,,
+E3,texture_1_5_02,support + non-neg,1.0,degraded,,
+E3,texture_1_5_02,support + non-neg,1.5,ambiguous,,
+E3,texture_1_5_02,support + non-neg,2.0,success,,
+E3,texture_1_5_02,support + non-neg,3.0,success,,
 E4,aerial,,,success,full,1.0
 E4,aerial,,,fail,highpass,0.2
 E4,aerial,,,fail,highpass,0.4
@@ -156,6 +620,45 @@ E4,aerial,,,fail,random,0.2
 E4,aerial,,,fail,random,0.4
 E4,aerial,,,fail,random,0.6
 E4,aerial,,,ambiguous,random,0.8
+E4,aerial_2_2_01,,,degraded,full,1.0
+E4,aerial_2_2_01,,,fail,highpass,0.2
+E4,aerial_2_2_01,,,fail,highpass,0.4
+E4,aerial_2_2_01,,,fail,highpass,0.6
+E4,aerial_2_2_01,,,fail,highpass,0.8
+E4,aerial_2_2_01,,,fail,lowpass,0.2
+E4,aerial_2_2_01,,,fail,lowpass,0.4
+E4,aerial_2_2_01,,,degraded,lowpass,0.6
+E4,aerial_2_2_01,,,degraded,lowpass,0.8
+E4,aerial_2_2_01,,,fail,random,0.2
+E4,aerial_2_2_01,,,fail,random,0.4
+E4,aerial_2_2_01,,,fail,random,0.6
+E4,aerial_2_2_01,,,fail,random,0.8
+E4,airplane,,,ambiguous,full,1.0
+E4,airplane,,,fail,highpass,0.2
+E4,airplane,,,fail,highpass,0.4
+E4,airplane,,,fail,highpass,0.6
+E4,airplane,,,fail,highpass,0.8
+E4,airplane,,,fail,lowpass,0.2
+E4,airplane,,,fail,lowpass,0.4
+E4,airplane,,,degraded,lowpass,0.6
+E4,airplane,,,degraded,lowpass,0.8
+E4,airplane,,,fail,random,0.2
+E4,airplane,,,fail,random,0.4
+E4,airplane,,,fail,random,0.6
+E4,airplane,,,fail,random,0.8
+E4,astronaut,,,ambiguous,full,1.0
+E4,astronaut,,,fail,highpass,0.2
+E4,astronaut,,,fail,highpass,0.4
+E4,astronaut,,,fail,highpass,0.6
+E4,astronaut,,,fail,highpass,0.8
+E4,astronaut,,,degraded,lowpass,0.2
+E4,astronaut,,,degraded,lowpass,0.4
+E4,astronaut,,,ambiguous,lowpass,0.6
+E4,astronaut,,,success,lowpass,0.8
+E4,astronaut,,,fail,random,0.2
+E4,astronaut,,,fail,random,0.4
+E4,astronaut,,,fail,random,0.6
+E4,astronaut,,,ambiguous,random,0.8
 E4,baboon,,,fail,full,1.0
 E4,baboon,,,fail,highpass,0.2
 E4,baboon,,,fail,highpass,0.4
@@ -169,6 +672,19 @@ E4,baboon,,,fail,random,0.2
 E4,baboon,,,fail,random,0.4
 E4,baboon,,,fail,random,0.6
 E4,baboon,,,fail,random,0.8
+E4,brick,,,ambiguous,full,1.0
+E4,brick,,,fail,highpass,0.2
+E4,brick,,,fail,highpass,0.4
+E4,brick,,,fail,highpass,0.6
+E4,brick,,,fail,highpass,0.8
+E4,brick,,,fail,lowpass,0.2
+E4,brick,,,fail,lowpass,0.4
+E4,brick,,,degraded,lowpass,0.6
+E4,brick,,,degraded,lowpass,0.8
+E4,brick,,,fail,random,0.2
+E4,brick,,,fail,random,0.4
+E4,brick,,,fail,random,0.6
+E4,brick,,,fail,random,0.8
 E4,cameraman,,,success,full,1.0
 E4,cameraman,,,fail,highpass,0.2
 E4,cameraman,,,fail,highpass,0.4
@@ -182,6 +698,71 @@ E4,cameraman,,,fail,random,0.2
 E4,cameraman,,,fail,random,0.4
 E4,cameraman,,,fail,random,0.6
 E4,cameraman,,,ambiguous,random,0.8
+E4,cat,,,success,full,1.0
+E4,cat,,,fail,highpass,0.2
+E4,cat,,,fail,highpass,0.4
+E4,cat,,,fail,highpass,0.6
+E4,cat,,,fail,highpass,0.8
+E4,cat,,,fail,lowpass,0.2
+E4,cat,,,degraded,lowpass,0.4
+E4,cat,,,ambiguous,lowpass,0.6
+E4,cat,,,success,lowpass,0.8
+E4,cat,,,fail,random,0.2
+E4,cat,,,fail,random,0.4
+E4,cat,,,fail,random,0.6
+E4,cat,,,fail,random,0.8
+E4,cell,,,ambiguous,full,1.0
+E4,cell,,,fail,highpass,0.2
+E4,cell,,,fail,highpass,0.4
+E4,cell,,,fail,highpass,0.6
+E4,cell,,,fail,highpass,0.8
+E4,cell,,,fail,lowpass,0.2
+E4,cell,,,fail,lowpass,0.4
+E4,cell,,,fail,lowpass,0.6
+E4,cell,,,fail,lowpass,0.8
+E4,cell,,,fail,random,0.2
+E4,cell,,,fail,random,0.4
+E4,cell,,,fail,random,0.6
+E4,cell,,,fail,random,0.8
+E4,chemical_plant,,,fail,full,1.0
+E4,chemical_plant,,,fail,highpass,0.2
+E4,chemical_plant,,,fail,highpass,0.4
+E4,chemical_plant,,,fail,highpass,0.6
+E4,chemical_plant,,,fail,highpass,0.8
+E4,chemical_plant,,,fail,lowpass,0.2
+E4,chemical_plant,,,fail,lowpass,0.4
+E4,chemical_plant,,,fail,lowpass,0.6
+E4,chemical_plant,,,fail,lowpass,0.8
+E4,chemical_plant,,,fail,random,0.2
+E4,chemical_plant,,,fail,random,0.4
+E4,chemical_plant,,,fail,random,0.6
+E4,chemical_plant,,,fail,random,0.8
+E4,clock,,,degraded,full,1.0
+E4,clock,,,fail,highpass,0.2
+E4,clock,,,fail,highpass,0.4
+E4,clock,,,fail,highpass,0.6
+E4,clock,,,fail,highpass,0.8
+E4,clock,,,fail,lowpass,0.2
+E4,clock,,,fail,lowpass,0.4
+E4,clock,,,fail,lowpass,0.6
+E4,clock,,,degraded,lowpass,0.8
+E4,clock,,,fail,random,0.2
+E4,clock,,,fail,random,0.4
+E4,clock,,,fail,random,0.6
+E4,clock,,,fail,random,0.8
+E4,coffee,,,success,full,1.0
+E4,coffee,,,fail,highpass,0.2
+E4,coffee,,,fail,highpass,0.4
+E4,coffee,,,fail,highpass,0.6
+E4,coffee,,,fail,highpass,0.8
+E4,coffee,,,degraded,lowpass,0.2
+E4,coffee,,,degraded,lowpass,0.4
+E4,coffee,,,degraded,lowpass,0.6
+E4,coffee,,,success,lowpass,0.8
+E4,coffee,,,fail,random,0.2
+E4,coffee,,,fail,random,0.4
+E4,coffee,,,fail,random,0.6
+E4,coffee,,,degraded,random,0.8
 E4,coins,,,degraded,full,1.0
 E4,coins,,,fail,highpass,0.2
 E4,coins,,,fail,highpass,0.4
@@ -195,6 +776,19 @@ E4,coins,,,fail,random,0.2
 E4,coins,,,fail,random,0.4
 E4,coins,,,fail,random,0.6
 E4,coins,,,degraded,random,0.8
+E4,couple,,,success,full,1.0
+E4,couple,,,fail,highpass,0.2
+E4,couple,,,fail,highpass,0.4
+E4,couple,,,fail,highpass,0.6
+E4,couple,,,fail,highpass,0.8
+E4,couple,,,degraded,lowpass,0.2
+E4,couple,,,degraded,lowpass,0.4
+E4,couple,,,degraded,lowpass,0.6
+E4,couple,,,success,lowpass,0.8
+E4,couple,,,fail,random,0.2
+E4,couple,,,fail,random,0.4
+E4,couple,,,fail,random,0.6
+E4,couple,,,ambiguous,random,0.8
 E4,disc,,,success,full,1.0
 E4,disc,,,fail,highpass,0.2
 E4,disc,,,fail,highpass,0.4
@@ -208,6 +802,32 @@ E4,disc,,,fail,random,0.2
 E4,disc,,,ambiguous,random,0.4
 E4,disc,,,success,random,0.6
 E4,disc,,,success,random,0.8
+E4,grass,,,success,full,1.0
+E4,grass,,,fail,highpass,0.2
+E4,grass,,,fail,highpass,0.4
+E4,grass,,,fail,highpass,0.6
+E4,grass,,,fail,highpass,0.8
+E4,grass,,,fail,lowpass,0.2
+E4,grass,,,fail,lowpass,0.4
+E4,grass,,,degraded,lowpass,0.6
+E4,grass,,,ambiguous,lowpass,0.8
+E4,grass,,,fail,random,0.2
+E4,grass,,,fail,random,0.4
+E4,grass,,,fail,random,0.6
+E4,grass,,,degraded,random,0.8
+E4,gravel,,,success,full,1.0
+E4,gravel,,,fail,highpass,0.2
+E4,gravel,,,fail,highpass,0.4
+E4,gravel,,,fail,highpass,0.6
+E4,gravel,,,fail,highpass,0.8
+E4,gravel,,,fail,lowpass,0.2
+E4,gravel,,,fail,lowpass,0.4
+E4,gravel,,,degraded,lowpass,0.6
+E4,gravel,,,ambiguous,lowpass,0.8
+E4,gravel,,,fail,random,0.2
+E4,gravel,,,fail,random,0.4
+E4,gravel,,,fail,random,0.6
+E4,gravel,,,fail,random,0.8
 E4,horse,,,success,full,1.0
 E4,horse,,,fail,highpass,0.2
 E4,horse,,,fail,highpass,0.4
@@ -221,7 +841,7 @@ E4,horse,,,fail,random,0.2
 E4,horse,,,fail,random,0.4
 E4,horse,,,fail,random,0.6
 E4,horse,,,success,random,0.8
-E4,house,,,ambiguous,full,1.0
+E4,house,,,success,full,1.0
 E4,house,,,fail,highpass,0.2
 E4,house,,,fail,highpass,0.4
 E4,house,,,fail,highpass,0.6
@@ -233,7 +853,46 @@ E4,house,,,ambiguous,lowpass,0.8
 E4,house,,,fail,random,0.2
 E4,house,,,fail,random,0.4
 E4,house,,,fail,random,0.6
-E4,house,,,fail,random,0.8
+E4,house,,,degraded,random,0.8
+E4,hubble,,,success,full,1.0
+E4,hubble,,,fail,highpass,0.2
+E4,hubble,,,fail,highpass,0.4
+E4,hubble,,,fail,highpass,0.6
+E4,hubble,,,fail,highpass,0.8
+E4,hubble,,,fail,lowpass,0.2
+E4,hubble,,,fail,lowpass,0.4
+E4,hubble,,,fail,lowpass,0.6
+E4,hubble,,,ambiguous,lowpass,0.8
+E4,hubble,,,fail,random,0.2
+E4,hubble,,,fail,random,0.4
+E4,hubble,,,fail,random,0.6
+E4,hubble,,,ambiguous,random,0.8
+E4,ihc,,,success,full,1.0
+E4,ihc,,,fail,highpass,0.2
+E4,ihc,,,fail,highpass,0.4
+E4,ihc,,,fail,highpass,0.6
+E4,ihc,,,fail,highpass,0.8
+E4,ihc,,,fail,lowpass,0.2
+E4,ihc,,,degraded,lowpass,0.4
+E4,ihc,,,ambiguous,lowpass,0.6
+E4,ihc,,,success,lowpass,0.8
+E4,ihc,,,fail,random,0.2
+E4,ihc,,,fail,random,0.4
+E4,ihc,,,fail,random,0.6
+E4,ihc,,,ambiguous,random,0.8
+E4,jelly_beans,,,degraded,full,1.0
+E4,jelly_beans,,,fail,highpass,0.2
+E4,jelly_beans,,,fail,highpass,0.4
+E4,jelly_beans,,,fail,highpass,0.6
+E4,jelly_beans,,,fail,highpass,0.8
+E4,jelly_beans,,,fail,lowpass,0.2
+E4,jelly_beans,,,fail,lowpass,0.4
+E4,jelly_beans,,,fail,lowpass,0.6
+E4,jelly_beans,,,fail,lowpass,0.8
+E4,jelly_beans,,,fail,random,0.2
+E4,jelly_beans,,,fail,random,0.4
+E4,jelly_beans,,,fail,random,0.6
+E4,jelly_beans,,,fail,random,0.8
 E4,letter_F,,,success,full,1.0
 E4,letter_F,,,fail,highpass,0.2
 E4,letter_F,,,fail,highpass,0.4
@@ -245,8 +904,73 @@ E4,letter_F,,,success,lowpass,0.6
 E4,letter_F,,,success,lowpass,0.8
 E4,letter_F,,,fail,random,0.2
 E4,letter_F,,,ambiguous,random,0.4
-E4,letter_F,,,success,random,0.6
+E4,letter_F,,,ambiguous,random,0.6
 E4,letter_F,,,success,random,0.8
+E4,microaneurysms,,,success,full,1.0
+E4,microaneurysms,,,fail,highpass,0.2
+E4,microaneurysms,,,fail,highpass,0.4
+E4,microaneurysms,,,fail,highpass,0.6
+E4,microaneurysms,,,fail,highpass,0.8
+E4,microaneurysms,,,degraded,lowpass,0.2
+E4,microaneurysms,,,degraded,lowpass,0.4
+E4,microaneurysms,,,ambiguous,lowpass,0.6
+E4,microaneurysms,,,success,lowpass,0.8
+E4,microaneurysms,,,fail,random,0.2
+E4,microaneurysms,,,fail,random,0.4
+E4,microaneurysms,,,degraded,random,0.6
+E4,microaneurysms,,,ambiguous,random,0.8
+E4,moon,,,ambiguous,full,1.0
+E4,moon,,,fail,highpass,0.2
+E4,moon,,,fail,highpass,0.4
+E4,moon,,,fail,highpass,0.6
+E4,moon,,,fail,highpass,0.8
+E4,moon,,,fail,lowpass,0.2
+E4,moon,,,fail,lowpass,0.4
+E4,moon,,,degraded,lowpass,0.6
+E4,moon,,,ambiguous,lowpass,0.8
+E4,moon,,,fail,random,0.2
+E4,moon,,,fail,random,0.4
+E4,moon,,,fail,random,0.6
+E4,moon,,,degraded,random,0.8
+E4,moon_surface,,,success,full,1.0
+E4,moon_surface,,,fail,highpass,0.2
+E4,moon_surface,,,fail,highpass,0.4
+E4,moon_surface,,,fail,highpass,0.6
+E4,moon_surface,,,fail,highpass,0.8
+E4,moon_surface,,,fail,lowpass,0.2
+E4,moon_surface,,,degraded,lowpass,0.4
+E4,moon_surface,,,degraded,lowpass,0.6
+E4,moon_surface,,,success,lowpass,0.8
+E4,moon_surface,,,fail,random,0.2
+E4,moon_surface,,,fail,random,0.4
+E4,moon_surface,,,fail,random,0.6
+E4,moon_surface,,,ambiguous,random,0.8
+E4,page,,,degraded,full,1.0
+E4,page,,,fail,highpass,0.2
+E4,page,,,fail,highpass,0.4
+E4,page,,,fail,highpass,0.6
+E4,page,,,fail,highpass,0.8
+E4,page,,,fail,lowpass,0.2
+E4,page,,,fail,lowpass,0.4
+E4,page,,,fail,lowpass,0.6
+E4,page,,,degraded,lowpass,0.8
+E4,page,,,fail,random,0.2
+E4,page,,,fail,random,0.4
+E4,page,,,fail,random,0.6
+E4,page,,,fail,random,0.8
+E4,peppers,,,success,full,1.0
+E4,peppers,,,fail,highpass,0.2
+E4,peppers,,,fail,highpass,0.4
+E4,peppers,,,fail,highpass,0.6
+E4,peppers,,,fail,highpass,0.8
+E4,peppers,,,degraded,lowpass,0.2
+E4,peppers,,,ambiguous,lowpass,0.4
+E4,peppers,,,success,lowpass,0.6
+E4,peppers,,,success,lowpass,0.8
+E4,peppers,,,fail,random,0.2
+E4,peppers,,,fail,random,0.4
+E4,peppers,,,fail,random,0.6
+E4,peppers,,,success,random,0.8
 E4,phantom,,,degraded,full,1.0
 E4,phantom,,,fail,highpass,0.2
 E4,phantom,,,fail,highpass,0.4
@@ -259,4 +983,121 @@ E4,phantom,,,degraded,lowpass,0.8
 E4,phantom,,,fail,random,0.2
 E4,phantom,,,fail,random,0.4
 E4,phantom,,,fail,random,0.6
-E4,phantom,,,fail,random,0.8
+E4,phantom,,,degraded,random,0.8
+E4,retina,,,ambiguous,full,1.0
+E4,retina,,,fail,highpass,0.2
+E4,retina,,,fail,highpass,0.4
+E4,retina,,,fail,highpass,0.6
+E4,retina,,,fail,highpass,0.8
+E4,retina,,,fail,lowpass,0.2
+E4,retina,,,degraded,lowpass,0.4
+E4,retina,,,fail,lowpass,0.6
+E4,retina,,,ambiguous,lowpass,0.8
+E4,retina,,,fail,random,0.2
+E4,retina,,,fail,random,0.4
+E4,retina,,,degraded,random,0.6
+E4,retina,,,degraded,random,0.8
+E4,rocket,,,degraded,full,1.0
+E4,rocket,,,fail,highpass,0.2
+E4,rocket,,,fail,highpass,0.4
+E4,rocket,,,fail,highpass,0.6
+E4,rocket,,,fail,highpass,0.8
+E4,rocket,,,fail,lowpass,0.2
+E4,rocket,,,fail,lowpass,0.4
+E4,rocket,,,fail,lowpass,0.6
+E4,rocket,,,degraded,lowpass,0.8
+E4,rocket,,,fail,random,0.2
+E4,rocket,,,fail,random,0.4
+E4,rocket,,,fail,random,0.6
+E4,rocket,,,fail,random,0.8
+E4,sailboat,,,ambiguous,full,1.0
+E4,sailboat,,,fail,highpass,0.2
+E4,sailboat,,,fail,highpass,0.4
+E4,sailboat,,,fail,highpass,0.6
+E4,sailboat,,,fail,highpass,0.8
+E4,sailboat,,,fail,lowpass,0.2
+E4,sailboat,,,fail,lowpass,0.4
+E4,sailboat,,,fail,lowpass,0.6
+E4,sailboat,,,ambiguous,lowpass,0.8
+E4,sailboat,,,fail,random,0.2
+E4,sailboat,,,fail,random,0.4
+E4,sailboat,,,fail,random,0.6
+E4,sailboat,,,fail,random,0.8
+E4,splash,,,fail,full,1.0
+E4,splash,,,fail,highpass,0.2
+E4,splash,,,fail,highpass,0.4
+E4,splash,,,fail,highpass,0.6
+E4,splash,,,fail,highpass,0.8
+E4,splash,,,fail,lowpass,0.2
+E4,splash,,,fail,lowpass,0.4
+E4,splash,,,fail,lowpass,0.6
+E4,splash,,,fail,lowpass,0.8
+E4,splash,,,fail,random,0.2
+E4,splash,,,fail,random,0.4
+E4,splash,,,fail,random,0.6
+E4,splash,,,fail,random,0.8
+E4,stream_bridge,,,ambiguous,full,1.0
+E4,stream_bridge,,,fail,highpass,0.2
+E4,stream_bridge,,,fail,highpass,0.4
+E4,stream_bridge,,,fail,highpass,0.6
+E4,stream_bridge,,,fail,highpass,0.8
+E4,stream_bridge,,,fail,lowpass,0.2
+E4,stream_bridge,,,fail,lowpass,0.4
+E4,stream_bridge,,,fail,lowpass,0.6
+E4,stream_bridge,,,success,lowpass,0.8
+E4,stream_bridge,,,fail,random,0.2
+E4,stream_bridge,,,fail,random,0.4
+E4,stream_bridge,,,fail,random,0.6
+E4,stream_bridge,,,fail,random,0.8
+E4,text,,,success,full,1.0
+E4,text,,,fail,highpass,0.2
+E4,text,,,fail,highpass,0.4
+E4,text,,,fail,highpass,0.6
+E4,text,,,fail,highpass,0.8
+E4,text,,,fail,lowpass,0.2
+E4,text,,,fail,lowpass,0.4
+E4,text,,,degraded,lowpass,0.6
+E4,text,,,degraded,lowpass,0.8
+E4,text,,,fail,random,0.2
+E4,text,,,fail,random,0.4
+E4,text,,,fail,random,0.6
+E4,text,,,degraded,random,0.8
+E4,texture_1_1_01,,,success,full,1.0
+E4,texture_1_1_01,,,fail,highpass,0.2
+E4,texture_1_1_01,,,fail,highpass,0.4
+E4,texture_1_1_01,,,fail,highpass,0.6
+E4,texture_1_1_01,,,fail,highpass,0.8
+E4,texture_1_1_01,,,fail,lowpass,0.2
+E4,texture_1_1_01,,,fail,lowpass,0.4
+E4,texture_1_1_01,,,degraded,lowpass,0.6
+E4,texture_1_1_01,,,ambiguous,lowpass,0.8
+E4,texture_1_1_01,,,fail,random,0.2
+E4,texture_1_1_01,,,fail,random,0.4
+E4,texture_1_1_01,,,fail,random,0.6
+E4,texture_1_1_01,,,fail,random,0.8
+E4,texture_1_4_01,,,fail,full,1.0
+E4,texture_1_4_01,,,fail,highpass,0.2
+E4,texture_1_4_01,,,fail,highpass,0.4
+E4,texture_1_4_01,,,fail,highpass,0.6
+E4,texture_1_4_01,,,fail,highpass,0.8
+E4,texture_1_4_01,,,fail,lowpass,0.2
+E4,texture_1_4_01,,,fail,lowpass,0.4
+E4,texture_1_4_01,,,fail,lowpass,0.6
+E4,texture_1_4_01,,,fail,lowpass,0.8
+E4,texture_1_4_01,,,fail,random,0.2
+E4,texture_1_4_01,,,fail,random,0.4
+E4,texture_1_4_01,,,fail,random,0.6
+E4,texture_1_4_01,,,fail,random,0.8
+E4,texture_1_5_02,,,success,full,1.0
+E4,texture_1_5_02,,,fail,highpass,0.2
+E4,texture_1_5_02,,,fail,highpass,0.4
+E4,texture_1_5_02,,,fail,highpass,0.6
+E4,texture_1_5_02,,,fail,highpass,0.8
+E4,texture_1_5_02,,,fail,lowpass,0.2
+E4,texture_1_5_02,,,fail,lowpass,0.4
+E4,texture_1_5_02,,,fail,lowpass,0.6
+E4,texture_1_5_02,,,fail,lowpass,0.8
+E4,texture_1_5_02,,,fail,random,0.2
+E4,texture_1_5_02,,,degraded,random,0.4
+E4,texture_1_5_02,,,degraded,random,0.6
+E4,texture_1_5_02,,,success,random,0.8

@@ -1,115 +1,163 @@
-"""Run many reconstructions with different settings and collect the metrics in a table."""
+"""One function per experiment. Each one builds its list of runs, runs them in parallel and returns
+the results as a table (one row per run). The table is saved in results/tables/ and loaded from there
+the next time (delete the csv to rerun).
+
+    python experiments.py                  run (or load) all the experiments
+    python experiments.py baseline masks   only these
+
+In a notebook:      import experiments as ex;  df = ex.baseline()
+Try one on a few images first, without saving:   ex.baseline(images=["house"], seeds=[0, 1], cache=False)
+
+The images and seeds to use are in config.py. (10 seeds are used where restarts are compared, 5 elsewhere.)"""
 import os
-import numpy as np
-import pandas as pd
-from concurrent.futures import ProcessPoolExecutor
+import sys
 
-from utils import load_image, make_synthetic, pad_image
-from algorithms import ER, HIO
-from tv import TVADMM
-from masks import get_mask
-from metrics import evaluate, align
+from config import IMAGES, TABLES, SEEDS, FEW_SEEDS, TUNING_IMAGES
+from runner import grid, run_all, run_cached
 
-IMAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images")
+MASK_KINDS = ["lowpass", "highpass", "random"]
+KEEP_LEVELS = [0.8, 0.6, 0.4, 0.2]                      # fraction of the fourier coefficients measured
+PAD_FACTORS = [1.0, 1.5, 2.0, 3.0]
+MARGINS = [0, 2, 4, 8, 16, 32]                          # pixels the support is made looser by
+BETAS = [0.5, 0.7, 0.9, 1.0]
 
-# name -> path inside images/ (None = made in code)
-IMAGES = {
-    "phantom":   "skimage/phantom.png",
-    "cameraman": "skimage/camera.png",
-    "coins":     "skimage/coins.png",
-    "horse":     "skimage/horse.png",
-    "baboon":    "sipi/misc/4.2.03.tiff",
-    "aerial":    "sipi/aerials/2.1.01.tiff",
-    "house":     "sipi/misc/4.1.05.tiff",
-    "letter_F":  None,
-    "disc":      None,
-}
-
-DEFAULTS = dict(
-    image="house", size=64, algorithm="hio", beta=0.9, seed=0, init="random",
-    pad_factor=2, nonneg=True, use_support=True, margin=0, mask_kind="full", keep=1.0,
-    n_iter=1000, tol=1e-3, patience=None,
-    lam=10.0, rho1=1.0, rho2=1.0, rho3=1.0,       # only used by admm / tv
-)
+# TV experiment
+TV_METHODS = ["hio", "admm", "tv"]
+TV_CONDITIONS = [("random", 0.6), ("random", 0.4), ("random", 0.2),
+                 ("lowpass", 0.4), ("lowpass", 0.2), ("lowpass", 0.1)]
+TV_LAMBDAS = [30, 300, 3000]
+TV_RHOS = [1.0, 10.0, 100.0]
 
 
-def get_image(name, size):
-    if IMAGES[name] is None:
-        return make_synthetic(name.split("_")[-1], size)
-    return load_image(os.path.join(IMAGE_DIR, IMAGES[name]), size)
+def _run(name, settings, cache):
+    """run the settings, or load the saved table of this experiment"""
+    if not cache:
+        return run_all(settings)
+    os.makedirs(TABLES, exist_ok=True)
+    return run_cached(os.path.join(TABLES, name + ".csv"), settings)
 
 
-def make_model(s, img):
-    """build ER / HIO from a settings dict"""
-    padded, _ = pad_image(img, s["pad_factor"])
-    mask = get_mask(s["mask_kind"], padded.shape, s["keep"], seed=s["seed"])
-    kwargs = dict(pad_factor=s["pad_factor"], n_iter=s["n_iter"], init=s["init"], seed=s["seed"],
-                  tol=s["tol"], patience=s["patience"], nonneg=s["nonneg"],
-                  use_support=s["use_support"], margin=s["margin"], mask=mask)
-    if s["algorithm"] == "er":
-        if kwargs["patience"] is None:
-            kwargs["patience"] = 100          # ER stalls, no need to run it for the full n_iter
-        return ER(img, **kwargs)
-    if s["algorithm"] in ("admm", "tv"):          # admm = no TV term, tv = with TV term
-        return TVADMM(img, lam=s["lam"], rho1=s["rho1"], rho2=s["rho2"], rho3=s["rho3"],
-                      use_tv=(s["algorithm"] == "tv"), **kwargs)
-    return HIO(img, beta=s["beta"], **kwargs)
+def _names(images):
+    return list(IMAGES) if images is None else list(images)
 
 
-def run_once(setting):
-    """one reconstruction -> one row of the results table"""
-    s = {**DEFAULTS, **setting}
-    img = get_image(s["image"], s["size"])
-    model = make_model(s, img)
-    recon = model.run()
+# ---------- 1. baseline: ER vs HIO ----------
 
-    row = {**s, **evaluate(recon, img), "iters": model.n_done, "fourier_err": model.errors[-1]}
-    if setting.get("keep_recon"):
-        row["recon"] = align(recon, img)
-    return row
+def baseline(images=None, seeds=None, cache=True):
+    """ER and HIO with the default settings (support + non-negativity, 2x padding, random start)"""
+    settings = grid(image=_names(images), algorithm=["er", "hio"], seed=seeds or SEEDS)
+    return _run("e1_algorithms", settings, cache)
 
 
-def run_all(settings, n_jobs=4):
-    """run many settings in parallel, returns a DataFrame"""
-    with ProcessPoolExecutor(n_jobs) as pool:
-        rows = list(pool.map(run_once, settings, chunksize=4))
-    return pd.DataFrame(rows)
+def beta_sweep(images=None, seeds=None, cache=True):
+    """the feedback parameter of HIO"""
+    settings = grid(image=_names(images), beta=BETAS, seed=seeds or FEW_SEEDS)
+    return _run("e1_beta", settings, cache)
 
 
-def grid(**options):
-    """all combinations, e.g. grid(image=[...], seed=[0, 1]) -> list of settings dicts"""
-    settings = [{}]
-    for key, values in options.items():
-        settings = [{**s, key: v} for s in settings for v in values]
+# ---------- 2. phase initialization ----------
+
+def initialization(images=None, seeds=None, cache=True):
+    """zero phase (deterministic, so only one run) and random phase (one run per seed,
+    the multiple restarts are chosen from these in the analysis), for ER and HIO"""
+    seeds = seeds or SEEDS
+    settings = grid(image=_names(images), algorithm=["er", "hio"], init=["zero"], seed=[seeds[0]])
+    settings += grid(image=_names(images), algorithm=["er", "hio"], init=["random"], seed=seeds)
+    return _run("e2_init", settings, cache)
+
+
+# ---------- 3. spatial constraints and oversampling ----------
+
+def constraints(images=None, seeds=None, cache=True):
+    """non-negativity and known support on / off, for different zero padding ratios (HIO)"""
+    settings = grid(image=_names(images), nonneg=[False, True], use_support=[False, True],
+                    pad_factor=PAD_FACTORS, seed=seeds or FEW_SEEDS)
+    return _run("e3_constraints", settings, cache)
+
+
+def loose_support(images=None, seeds=None, cache=True):
+    """the support is grown by `margin` pixels, so it is not exactly the image region any more (HIO)"""
+    settings = grid(image=_names(images), margin=MARGINS, seed=seeds or FEW_SEEDS)
+    return _run("e3b_margin", settings, cache)
+
+
+# ---------- 4. incomplete fourier measurements ----------
+
+def masks(images=None, seeds=None, cache=True):
+    """low-pass, high-pass and random masks at different fractions measured (HIO)"""
+    settings = grid(image=_names(images), mask_kind=MASK_KINDS, keep=KEEP_LEVELS, seed=seeds or FEW_SEEDS)
+    return _run("e4_masks", settings, cache)
+
+
+def masks_er(images=None, seeds=None, cache=True):
+    """the same masks with ER, to compare with HIO"""
+    settings = grid(image=_names(images), algorithm=["er"], mask_kind=MASK_KINDS, keep=KEEP_LEVELS,
+                    seed=seeds or FEW_SEEDS)
+    return _run("e4_masks_er", settings, cache)
+
+
+# ---------- 5. total variation regularisation ----------
+
+def tv_tuning(images=None, seeds=None, cache=True):
+    """lam and rho of ADMM (without and with TV), 40% random coefficients measured"""
+    settings = []
+    for algo in ["admm", "tv"]:
+        for img in (images or TUNING_IMAGES):
+            for lam in TV_LAMBDAS:
+                for rho in TV_RHOS:
+                    for seed in (seeds or FEW_SEEDS):
+                        settings.append(dict(image=img, algorithm=algo, mask_kind="random", keep=0.4,
+                                             lam=lam, rho1=rho, rho2=rho, rho3=rho, seed=seed))
+    return _run("e5_tuning", settings, cache)
+
+
+def tuned_parameters(tuning):
+    """the lam / rho with the highest mean SSIM, for admm and for tv"""
+    tuned = {}
+    for algo in ["admm", "tv"]:
+        lam, rho = tuning[tuning.algorithm == algo].groupby(["lam", "rho1"]).ssim.mean().idxmax()
+        tuned[algo] = dict(lam=lam, rho1=rho, rho2=rho, rho3=rho)
+    return tuned
+
+
+def tv_settings(conditions, images, seeds, tuned, keep_recon=False):
+    """HIO, ADMM and TV on the same incomplete measurements"""
+    settings = []
+    for algo in TV_METHODS:
+        extra = {} if algo == "hio" else tuned[algo]
+        for mask_kind, keep in conditions:
+            for img in images:
+                for seed in seeds:
+                    settings.append(dict(image=img, algorithm=algo, mask_kind=mask_kind, keep=keep,
+                                         seed=seed, keep_recon=keep_recon, **extra))
     return settings
 
 
-def label(ssim):
-    """success / degraded / fail from the aligned SSIM"""
-    if ssim >= 0.9:
-        return "success"
-    if ssim >= 0.6:
-        return "degraded"
-    return "fail"
+def tv_comparison(images=None, seeds=None, tuned=None, cache=True):
+    """HIO vs ADMM vs TV for severely incomplete measurements"""
+    tuned = tuned or tuned_parameters(tv_tuning())
+    settings = tv_settings(TV_CONDITIONS, _names(images), seeds or FEW_SEEDS, tuned)
+    return _run("e5_tv", settings, cache)
 
 
-def condition_status(ssims):
-    """one word for a group of runs (e.g. the 10 seeds of one condition)"""
-    ssims = np.array(ssims)
-    rate = np.mean(ssims >= 0.9)
-    if rate >= 0.8:
-        return "success"
-    if rate > 0.2:
-        return "ambiguous"          # works for some random starts, not for others
-    if np.median(ssims) >= 0.6:
-        return "degraded"
-    return "fail"
+def tv_full_data(images=None, seeds=None, tuned=None, cache=True):
+    """does TV hurt when the whole magnitude is measured?"""
+    tuned = tuned or tuned_parameters(tv_tuning())
+    settings = [dict(image=img, algorithm=algo, seed=seed, **tuned[algo])
+                for algo in ["admm", "tv"] for img in _names(images) for seed in (seeds or FEW_SEEDS)]
+    return _run("e5_full_data", settings, cache)
 
 
-def run_cached(csv_path, settings, n_jobs=4):
-    """run the sweep once and save it, next time just load the csv"""
-    if os.path.exists(csv_path):
-        return pd.read_csv(csv_path)
-    df = run_all(settings, n_jobs)
-    df.to_csv(csv_path, index=False)
-    return df
+# ---------- run them from the terminal ----------
+
+ALL = {"baseline": baseline, "beta_sweep": beta_sweep, "initialization": initialization,
+       "constraints": constraints, "loose_support": loose_support, "masks": masks, "masks_er": masks_er,
+       "tv_tuning": tv_tuning, "tv_comparison": tv_comparison, "tv_full_data": tv_full_data}
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or list(ALL)
+    for name in wanted:
+        if name not in ALL:
+            sys.exit(f"unknown experiment '{name}', choose from: {', '.join(ALL)}")
+        df = ALL[name]()
+        print(f"{name}: {len(df)} runs, success rate {(df.ssim >= 0.9).mean():.2f}")

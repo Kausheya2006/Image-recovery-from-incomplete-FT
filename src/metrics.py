@@ -55,3 +55,16 @@ def evaluate(recon, image):
     """align first, then compute the quality metrics"""
     rec = align(recon, image)
     return {"mse": mse(rec, image), "psnr": psnr(rec, image), "ssim": ssim(rec, image)}
+
+
+def condition_status(ssims, threshold=0.9):
+    """one word for a group of runs (e.g. the 10 seeds of one condition)"""
+    ssims = np.array(ssims)
+    rate = np.mean(ssims >= threshold)
+    if rate >= 0.8:
+        return "success"
+    if rate > 0.2:
+        return "ambiguous"          # works for some random starts, not for others
+    if np.median(ssims) >= 0.6:
+        return "degraded"
+    return "fail"
