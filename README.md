@@ -18,6 +18,20 @@ Everything is written from scratch with NumPy. We ran it on 38 images at 64 x 64
   - Used chatGPT to understand theory : [Chat-link](https://chatgpt.com/share/6b106792-9330-83ee-9712-9d5e6e9c2a18)
   - Used Claude-code (Sonnet-5.5-Medium) to generate code for the project.
 
+## Individual contributions
+
+**Kausheya Roy** (2024101085)
+- the base codebase
+- comparison of the reconstruction algorithms, Error Reduction (ER) and Hybrid Input-Output (HIO)
+- the effect of the phase initialization
+- the role of the spatial-domain constraints (non-negativity, known support, oversampling by zero padding)
+- the report
+
+**Mohammed Raza** (2024111015)
+- reconstruction under incomplete Fourier measurements (low-pass, high-pass and random masks)
+- the Total Variation regularized extension (ADMM with and without the TV term)
+- the presentation slides
+
 ## What we found
 
 - ER almost never recovers the image (0.8% of runs), HIO does in 61.6%.
@@ -27,7 +41,7 @@ Everything is written from scratch with NumPy. We ran it on 38 images at 64 x 64
 - Missing coefficients hurt a lot. Low-pass degrades gradually, random coefficients faster, and high-pass fails.
 - TV helps when much of the data is missing and the image is smooth, and hurts on textures and on complete data.
 
-The report is `report/report.pdf`: a short theory section followed by the full content of `report/results.md` (source: `report/report.tex`). All the numbers, hyperparameters and every reconstructed image (the failures too) are in `report/results.md`. The slides are in `slides/slides.pdf`.
+The report is `report.pdf`: a short theory section followed by the full content of `report/results.md` (source: `report/report.tex`). All the numbers, hyperparameters and every reconstructed image (the failures too) are in `report/results.md`. The slides are in `slides/slides.pdf`.
 
 ## Setup
 
@@ -44,7 +58,7 @@ python src/experiments.py                    # every experiment, results go to r
 python src/experiments.py baseline masks     # only some of them
 ```
 
-To rebuild the report PDF: `cd report && pdflatex report.tex` (run it twice so that the table of contents is up to date).
+To rebuild the report PDF: `cd report && pdflatex report.tex` (run it twice so that the table of contents is up to date), then copy `report/report.pdf` to the project root.
 
 A full run takes a long time, so every sweep is cached as a csv in `results/tables/`. Delete a csv to rerun just that sweep. By default 3 processes are used, set `N_JOBS=2` (or whatever you like) if your laptop gets hot.
 
@@ -78,8 +92,8 @@ notebooks/
   04_tv.ipynb             study 5, Total Variation
 images/            the test images, untouched (sources in images/SOURCES.md)
 results/           tables/ (one csv per sweep), figures/, arrays/
-report/            report.pdf (short theory + everything in results.md), results.md (all results, hyperparameters
-                   and every reconstruction), notes.md (our observations), report.tex and figures/sheets/ (source of the PDF)
+report/            report.tex (source of ../report.pdf: short theory + everything in results.md), results.md (all results, hyperparameters
+                   and every reconstruction), notes.md (our observations), figures/sheets/ (reconstruction sheets used by the PDF)
 slides/slides.pdf  the presentation
 ```
 
