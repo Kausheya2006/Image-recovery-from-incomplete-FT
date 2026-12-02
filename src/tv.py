@@ -11,7 +11,7 @@ from algorithms import ER, initial_estimate, fourier_error
 
 
 def gradient(u):
-    """forward differences, periodic boundary"""
+    """forward differences and periodic boundary"""
     return np.roll(u, -1, axis=1) - u, np.roll(u, -1, axis=0) - u
 
 
@@ -70,7 +70,7 @@ class TVADMM(ER):
         self.history = {0: self.crop(u)}
 
         for k in range(1, self.n_iter + 1):
-            # u: solve (rho1 + rho2 - rho3 * laplacian) u = rhs, diagonal in the fourier domain
+            #u: solve (rho1 + rho2 - rho3 * laplacian) u = rhs, diagonal in the fourier domain
             rhs = rho1 * ifft(z + d / rho1).real + rho2 * v - w
             if self.use_tv:
                 rhs = rhs - rho3 * divergence(px, py) - divergence(qx, qy)
@@ -78,7 +78,7 @@ class TVADMM(ER):
             else:
                 u = rhs / (rho1 + rho2)
 
-            # v: box constraint + support
+            #v: box constraint + support
             v = self.box(u + w / rho2)
 
             # p: soft thresholding of the gradient (isotropic TV)
