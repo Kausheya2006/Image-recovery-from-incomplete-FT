@@ -13,8 +13,8 @@
 - 13 images succeed for all 10 seeds, 6 images never succeed, and 19 images succeed for some seeds only (for example astronaut 80%, house 70%, coins 20%, baboon 10%).
 
 ## e1b
-- A smaller beta worked better than the usual 0.9 here: success rate 74% (beta 0.5), 73% (0.7), 59% (0.9), 52% (1.0). The mean number of iterations also falls with smaller beta (622, 634, 702, 728).
-- Only 5 seeds per image are used here and beta below 0.5 was not tried.
+- The best beta is about 0.5 to 0.7, not the usual 0.9: success rate 58% (beta 0.1), 70% (0.3), 74% (0.5), 73% (0.7), 59% (0.9), 52% (1.0). It falls on both sides: a very small beta gives too little feedback (beta 0.1 needs 914 iterations on average, close to the 1000 limit), a large beta is less stable.
+- Only 5 seeds per image are used here, so the difference between 0.5 and 0.7 is within the noise.
 
 ## e2
 - Zero phase and one random phase are equivalent for HIO (60.5% for zero phase, which is a single deterministic run per image, and 61.6% averaged over the random seeds). ER fails with both (0% and 0.8%).

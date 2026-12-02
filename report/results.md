@@ -150,7 +150,7 @@ Both algorithms with the same settings on every image.
 ![mean SSIM per image (error bars: std over the seeds)](../results/figures/e1_ssim.png)
 *mean SSIM per image (error bars: std over the seeds)*
 
-![Fourier error against the iteration (house)](../results/figures/e1_convergence.png)
+![Fourier error against the iteration (house)](../slides/assets/e1_convergence_better.png)
 *Fourier error against the iteration (house)*
 
 **Observations**
@@ -258,13 +258,15 @@ HIO with different beta.
 | initial phase | random |
 | zero padding | 2x |
 | constraints | known support + non-negativity |
-| beta | [0.5, 0.7, 0.9, 1.0] |
+| beta | [0.1, 0.3, 0.5, 0.7, 0.9, 1.0] |
 | seeds | 5 random starts |
 
 **Results over all images**
 
 | condition | runs | success rate (SSIM >= 0.9) | mean SSIM | mean PSNR (dB) | mean iterations |
 |---|---|---|---|---|---|
+| beta=0.1 | 190 | 57.9% | 0.838 | 36.9 | 914 |
+| beta=0.3 | 190 | 69.5% | 0.902 | 43.3 | 713 |
 | beta=0.5 | 190 | 73.7% | 0.913 | 45.2 | 622 |
 | beta=0.7 | 190 | 73.2% | 0.898 | 44.8 | 634 |
 | beta=0.9 | 190 | 58.9% | 0.842 | 40.8 | 702 |
@@ -274,22 +276,24 @@ HIO with different beta.
 
 **Success rate by image category**
 
-| category | beta=0.5 | beta=0.7 | beta=0.9 | beta=1.0 |
-|---|---|---|---|---|
-| smooth | 67% | 67% | 40% | 27% |
-| edges | 47% | 43% | 33% | 27% |
-| texture | 83% | 77% | 67% | 63% |
-| natural | 75% | 77% | 55% | 48% |
-| aerial | 70% | 60% | 50% | 50% |
-| medical | 75% | 85% | 75% | 70% |
-| sparse | 100% | 100% | 100% | 100% |
-| binary | 100% | 100% | 100% | 100% |
-| synthetic | 100% | 100% | 100% | 80% |
+| category | beta=0.1 | beta=0.3 | beta=0.5 | beta=0.7 | beta=0.9 | beta=1.0 |
+|---|---|---|---|---|---|---|
+| smooth | 47% | 67% | 67% | 67% | 40% | 27% |
+| edges | 37% | 50% | 47% | 43% | 33% | 27% |
+| texture | 73% | 80% | 83% | 77% | 67% | 63% |
+| natural | 57% | 72% | 75% | 77% | 55% | 48% |
+| aerial | 50% | 60% | 70% | 60% | 50% | 50% |
+| medical | 40% | 50% | 75% | 85% | 75% | 70% |
+| sparse | 100% | 100% | 100% | 100% | 100% | 100% |
+| binary | 100% | 100% | 100% | 100% | 100% | 100% |
+| synthetic | 100% | 100% | 100% | 100% | 100% | 80% |
 
 **Number of images in each status** (over the seeds of each image: success = at least 80% of the runs succeed, ambiguous = 20-80%, degraded = fewer but the median SSIM is still >= 0.6, fail = otherwise)
 
 | condition | success | ambiguous | degraded | fail |
 |---|---|---|---|---|
+| beta=0.1 | 19 | 6 | 9 | 4 |
+| beta=0.3 | 23 | 6 | 7 | 2 |
 | beta=0.5 | 25 | 6 | 5 | 2 |
 | beta=0.7 | 25 | 4 | 7 | 2 |
 | beta=0.9 | 19 | 8 | 7 | 4 |
@@ -300,55 +304,55 @@ HIO with different beta.
 
 **Observations**
 
-- A smaller beta worked better than the usual 0.9 here: success rate 74% (beta 0.5), 73% (0.7), 59% (0.9), 52% (1.0). The mean number of iterations also falls with smaller beta (622, 634, 702, 728).
-- Only 5 seeds per image are used here and beta below 0.5 was not tried.
+- The best beta is about 0.5 to 0.7, not the usual 0.9: success rate 58% (beta 0.1), 70% (0.3), 74% (0.5), 73% (0.7), 59% (0.9), 52% (1.0). It falls on both sides: a very small beta gives too little feedback (beta 0.1 needs 914 iterations on average, close to the 1000 limit), a large beta is less stable.
+- Only 5 seeds per image are used here, so the difference between 0.5 and 0.7 is within the noise.
 
 <details><summary>Per image: success rate (mean SSIM) for every condition</summary>
 
-| image | category | beta=0.5 | beta=0.7 | beta=0.9 | beta=1.0 |
-|---|---|---|---|---|---|
-| phantom | smooth | 0% (0.66) | 0% (0.58) | 0% (0.62) | 0% (0.60) |
-| cameraman | edges | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| coins | edges | 40% (0.83) | 40% (0.83) | 0% (0.73) | 0% (0.67) |
-| horse | binary | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| astronaut | natural | 100% (1.00) | 100% (1.00) | 60% (0.70) | 100% (1.00) |
-| brick | texture | 100% (0.99) | 60% (0.87) | 40% (0.84) | 20% (0.82) |
-| cell | medical | 60% (0.91) | 60% (0.87) | 40% (0.75) | 20% (0.66) |
-| cat | natural | 100% (1.00) | 100% (1.00) | 80% (0.97) | 40% (0.88) |
-| coffee | natural | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (0.99) |
-| grass | texture | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| gravel | texture | 100% (1.00) | 100% (1.00) | 100% (1.00) | 80% (0.93) |
-| hubble | sparse | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| ihc | medical | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| microaneurysms | medical | 100% (0.97) | 100% (0.97) | 100% (0.99) | 100% (0.99) |
-| moon | smooth | 100% (1.00) | 100% (1.00) | 40% (0.80) | 20% (0.73) |
-| page | edges | 20% (0.86) | 20% (0.82) | 20% (0.78) | 0% (0.70) |
-| retina | medical | 40% (0.83) | 80% (0.93) | 60% (0.88) | 60% (0.88) |
-| rocket | natural | 0% (0.66) | 20% (0.74) | 0% (0.60) | 0% (0.62) |
-| text | edges | 100% (1.00) | 100% (1.00) | 80% (0.93) | 60% (0.87) |
-| house | natural | 100% (1.00) | 100% (0.98) | 80% (0.89) | 80% (0.87) |
-| jelly_beans | natural | 0% (0.57) | 20% (0.70) | 0% (0.67) | 0% (0.68) |
-| splash | natural | 40% (0.73) | 60% (0.80) | 20% (0.62) | 0% (0.58) |
-| baboon | natural | 60% (0.75) | 20% (0.49) | 20% (0.49) | 40% (0.61) |
-| airplane | natural | 100% (0.99) | 80% (0.95) | 60% (0.91) | 20% (0.87) |
-| sailboat | natural | 80% (0.97) | 100% (1.00) | 40% (0.84) | 20% (0.62) |
-| peppers | natural | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| moon_surface | smooth | 100% (1.00) | 100% (1.00) | 80% (0.88) | 60% (0.80) |
-| clock | edges | 20% (0.81) | 0% (0.75) | 0% (0.74) | 0% (0.71) |
-| chemical_plant | edges | 0% (0.60) | 0% (0.48) | 0% (0.56) | 0% (0.52) |
-| couple | natural | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| stream_bridge | natural | 100% (1.00) | 100% (1.00) | 60% (0.79) | 20% (0.60) |
-| texture_1_1_01 | texture | 100% (1.00) | 100% (1.00) | 80% (0.89) | 100% (1.00) |
-| texture_1_4_01 | texture | 20% (0.80) | 0% (0.69) | 0% (0.56) | 0% (0.59) |
-| texture_1_5_02 | texture | 80% (0.95) | 100% (1.00) | 80% (0.96) | 80% (0.95) |
-| aerial | aerial | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
-| aerial_2_2_01 | aerial | 40% (0.83) | 20% (0.70) | 0% (0.63) | 0% (0.65) |
-| letter_F | synthetic | 100% (1.00) | 100% (1.00) | 100% (1.00) | 60% (0.67) |
-| disc | synthetic | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| image | category | beta=0.1 | beta=0.3 | beta=0.5 | beta=0.7 | beta=0.9 | beta=1.0 |
+|---|---|---|---|---|---|---|---|
+| phantom | smooth | 0% (0.65) | 0% (0.66) | 0% (0.66) | 0% (0.58) | 0% (0.62) | 0% (0.60) |
+| cameraman | edges | 100% (0.99) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| coins | edges | 20% (0.73) | 60% (0.88) | 40% (0.83) | 40% (0.83) | 0% (0.73) | 0% (0.67) |
+| horse | binary | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| astronaut | natural | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 60% (0.70) | 100% (1.00) |
+| brick | texture | 100% (0.96) | 100% (0.98) | 100% (0.99) | 60% (0.87) | 40% (0.84) | 20% (0.82) |
+| cell | medical | 0% (0.64) | 20% (0.86) | 60% (0.91) | 60% (0.87) | 40% (0.75) | 20% (0.66) |
+| cat | natural | 100% (0.96) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 80% (0.97) | 40% (0.88) |
+| coffee | natural | 100% (0.95) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (0.99) |
+| grass | texture | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| gravel | texture | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 80% (0.93) |
+| hubble | sparse | 100% (0.99) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| ihc | medical | 60% (0.82) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| microaneurysms | medical | 80% (0.95) | 60% (0.95) | 100% (0.97) | 100% (0.97) | 100% (0.99) | 100% (0.99) |
+| moon | smooth | 60% (0.92) | 100% (0.99) | 100% (1.00) | 100% (1.00) | 40% (0.80) | 20% (0.73) |
+| page | edges | 0% (0.41) | 40% (0.84) | 20% (0.86) | 20% (0.82) | 20% (0.78) | 0% (0.70) |
+| retina | medical | 20% (0.77) | 20% (0.79) | 40% (0.83) | 80% (0.93) | 60% (0.88) | 60% (0.88) |
+| rocket | natural | 0% (0.47) | 0% (0.54) | 0% (0.66) | 20% (0.74) | 0% (0.60) | 0% (0.62) |
+| text | edges | 100% (0.96) | 100% (0.99) | 100% (1.00) | 100% (1.00) | 80% (0.93) | 60% (0.87) |
+| house | natural | 80% (0.88) | 100% (0.99) | 100% (1.00) | 100% (0.98) | 80% (0.89) | 80% (0.87) |
+| jelly_beans | natural | 0% (0.58) | 0% (0.67) | 0% (0.57) | 20% (0.70) | 0% (0.67) | 0% (0.68) |
+| splash | natural | 0% (0.66) | 60% (0.79) | 40% (0.73) | 60% (0.80) | 20% (0.62) | 0% (0.58) |
+| baboon | natural | 40% (0.65) | 60% (0.78) | 60% (0.75) | 20% (0.49) | 20% (0.49) | 40% (0.61) |
+| airplane | natural | 20% (0.78) | 80% (0.94) | 100% (0.99) | 80% (0.95) | 60% (0.91) | 20% (0.87) |
+| sailboat | natural | 40% (0.91) | 40% (0.92) | 80% (0.97) | 100% (1.00) | 40% (0.84) | 20% (0.62) |
+| peppers | natural | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| moon_surface | smooth | 80% (0.96) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 80% (0.88) | 60% (0.80) |
+| clock | edges | 0% (0.78) | 0% (0.76) | 20% (0.81) | 0% (0.75) | 0% (0.74) | 0% (0.71) |
+| chemical_plant | edges | 0% (0.46) | 0% (0.56) | 0% (0.60) | 0% (0.48) | 0% (0.56) | 0% (0.52) |
+| couple | natural | 100% (0.99) | 100% (0.99) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| stream_bridge | natural | 60% (0.94) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 60% (0.79) | 20% (0.60) |
+| texture_1_1_01 | texture | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 80% (0.89) | 100% (1.00) |
+| texture_1_4_01 | texture | 0% (0.61) | 0% (0.70) | 20% (0.80) | 0% (0.69) | 0% (0.56) | 0% (0.59) |
+| texture_1_5_02 | texture | 40% (0.86) | 80% (0.95) | 80% (0.95) | 100% (1.00) | 80% (0.96) | 80% (0.95) |
+| aerial | aerial | 100% (0.99) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
+| aerial_2_2_01 | aerial | 0% (0.64) | 20% (0.77) | 40% (0.83) | 20% (0.70) | 0% (0.63) | 0% (0.65) |
+| letter_F | synthetic | 100% (0.99) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 60% (0.67) |
+| disc | synthetic | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) | 100% (1.00) |
 
 </details>
 
-**Reconstructed images** (every image, failures included). Each picture is the run with the lowest Fourier error among the seeds; the number above it is the aligned SSIM, green = success (>= 0.9), red = failed. Columns: beta=0.5, beta=0.7, beta=0.9, beta=1.0.
+**Reconstructed images** (every image, failures included). Each picture is the run with the lowest Fourier error among the seeds; the number above it is the aligned SSIM, green = success (>= 0.9), red = failed. Columns: beta=0.1, beta=0.3, beta=0.5, beta=0.7, beta=0.9, beta=1.0.
 
 *smooth: phantom, moon, moon_surface*
 
@@ -386,6 +390,7 @@ HIO with different beta.
 
 ![e1b synthetic](sheets/e1b_synthetic.png)
 
+
 ### E2. Phase initialization
 
 Zero phase, one random phase, and several random restarts (the run with the lowest Fourier error of N random starts is kept). Each random result is one seed; 'best of N' splits the seeds into groups of N. The pictures show the first seed / the first group.
@@ -402,7 +407,7 @@ Zero phase, one random phase, and several random restarts (the run with the lowe
 | zero padding | 2x |
 | constraints | known support + non-negativity |
 | initial phase | zero, random |
-| restarts N | 1, 5, 10 (chosen by the lowest Fourier error) |
+| restarts N | 1, 2, 5, 10 (chosen by the lowest Fourier error) |
 | seeds | 10 random starts |
 
 **Results over all images**
@@ -447,11 +452,11 @@ Zero phase, one random phase, and several random restarts (the run with the lowe
 | ER best of 5 | 1 | 0 | 3 | 34 |
 | ER best of 10 | 1 | 0 | 7 | 30 |
 
-![success rate with N restarts, per image](../results/figures/e2_restarts.png)
-*success rate with N restarts, per image*
+![success rate per image: zero phase, and N random restarts](../results/figures/e2_restarts.png)
+*success rate per image: zero phase, and N random restarts*
 
-![mean success rate against N](../results/figures/e2_restarts_mean.png)
-*mean success rate against N*
+![mean success rate: zero phase, and N random restarts](../results/figures/e2_restarts_mean.png)
+*mean success rate: zero phase, and N random restarts*
 
 **Observations**
 

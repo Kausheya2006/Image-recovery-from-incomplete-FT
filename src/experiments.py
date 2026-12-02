@@ -19,7 +19,7 @@ MASK_KINDS = ["lowpass", "highpass", "random"]
 KEEP_LEVELS = [0.8, 0.6, 0.4, 0.2]                      # fraction of the fourier coefficients measured
 PAD_FACTORS = [1.0, 1.5, 2.0, 3.0]
 MARGINS = [0, 2, 4, 8, 16, 32]                          # pixels the support is made looser by
-BETAS = [0.5, 0.7, 0.9, 1.0]
+BETAS = [0.1, 0.3, 0.5, 0.7, 0.9, 1.0]
 
 # TV experiment
 TV_METHODS = ["hio", "admm", "tv"]
