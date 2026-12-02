@@ -41,7 +41,7 @@ def _names(images):
     return list(IMAGES) if images is None else list(images)
 
 
-# ---------- 1. baseline: ER vs HIO ----------
+# ----------1. baseline: ER vs HIO----------
 
 def baseline(images=None, seeds=None, cache=True):
     """ER and HIO with the default settings (support + non-negativity, 2x padding, random start)"""
@@ -55,7 +55,7 @@ def beta_sweep(images=None, seeds=None, cache=True):
     return _run("e1_beta", settings, cache)
 
 
-# ---------- 2. phase initialization ----------
+# ----------2. phase initialization----------
 
 def initialization(images=None, seeds=None, cache=True):
     """zero phase (deterministic, so only one run) and random phase (one run per seed,
@@ -66,7 +66,7 @@ def initialization(images=None, seeds=None, cache=True):
     return _run("e2_init", settings, cache)
 
 
-# ---------- 3. spatial constraints and oversampling ----------
+# ----------3. spatial constraints and oversampling----------
 
 def constraints(images=None, seeds=None, cache=True):
     """non-negativity and known support on / off, for different zero padding ratios (HIO)"""
@@ -81,7 +81,7 @@ def loose_support(images=None, seeds=None, cache=True):
     return _run("e3b_margin", settings, cache)
 
 
-# ---------- 4. incomplete fourier measurements ----------
+# ----------4. incomplete fourier measurements----------
 
 def masks(images=None, seeds=None, cache=True):
     """low-pass, high-pass and random masks at different fractions measured (HIO)"""
@@ -96,7 +96,7 @@ def masks_er(images=None, seeds=None, cache=True):
     return _run("e4_masks_er", settings, cache)
 
 
-# ---------- 5. total variation regularisation ----------
+# ----------5. total variation regularisation----------
 
 def tv_tuning(images=None, seeds=None, cache=True):
     """lam and rho of ADMM (without and with TV), 40% random coefficients measured"""
@@ -148,7 +148,7 @@ def tv_full_data(images=None, seeds=None, tuned=None, cache=True):
     return _run("e5_full_data", settings, cache)
 
 
-# ---------- run them from the terminal ----------
+# ----------run them from the terminal----------
 
 ALL = {"baseline": baseline, "beta_sweep": beta_sweep, "initialization": initialization,
        "constraints": constraints, "loose_support": loose_support, "masks": masks, "masks_er": masks_er,
