@@ -6,6 +6,18 @@ If you only have the Fourier magnitude of an image, you have lost the phase, and
 
 Everything is written from scratch with NumPy. We ran it on 38 images at 64 x 64, with 5 or 10 random starts each.
 
+## Links
+
+- [Slides](slides/slides.pdf)
+
+- [Report](report.pdf)
+
+- Github repository: [Code](https://github.com/Kausheya2006/Image-recovery-from-incomplete-FT.git)
+
+- AI-usage : 
+  - Used chatGPT to understand theory : [Chat-link](https://chatgpt.com/share/6b106792-9330-83ee-9712-9d5e6e9c2a18)
+  - Used Claude-code (Sonnet-5.5-Medium) to generate code for the project.
+
 ## What we found
 
 - ER almost never recovers the image (0.8% of runs), HIO does in 61.6%.
@@ -15,7 +27,7 @@ Everything is written from scratch with NumPy. We ran it on 38 images at 64 x 64
 - Missing coefficients hurt a lot. Low-pass degrades gradually, random coefficients faster, and high-pass fails.
 - TV helps when much of the data is missing and the image is smooth, and hurts on textures and on complete data.
 
-All the numbers, hyperparameters and every reconstructed image (the failures too) are in `report/results.md`. The slides are in `slides/slides.pdf`.
+The report is `report/report.pdf`: a short theory section followed by the full content of `report/results.md` (source: `report/report.tex`). All the numbers, hyperparameters and every reconstructed image (the failures too) are in `report/results.md`. The slides are in `slides/slides.pdf`.
 
 ## Setup
 
@@ -31,6 +43,8 @@ Python 3 with numpy, scipy, pandas, matplotlib, pillow and scikit-image. You als
 python src/experiments.py                    # every experiment, results go to results/tables/
 python src/experiments.py baseline masks     # only some of them
 ```
+
+To rebuild the report PDF: `cd report && pdflatex report.tex` (run it twice so that the table of contents is up to date).
 
 A full run takes a long time, so every sweep is cached as a csv in `results/tables/`. Delete a csv to rerun just that sweep. By default 3 processes are used, set `N_JOBS=2` (or whatever you like) if your laptop gets hot.
 
@@ -64,7 +78,8 @@ notebooks/
   04_tv.ipynb             study 5, Total Variation
 images/            the test images, untouched (sources in images/SOURCES.md)
 results/           tables/ (one csv per sweep), figures/, arrays/
-report/            results.md (all results, hyperparameters and reconstructions) and notes.md (our observations)
+report/            report.pdf (short theory + everything in results.md), results.md (all results, hyperparameters
+                   and every reconstruction), notes.md (our observations), report.tex and figures/sheets/ (source of the PDF)
 slides/slides.pdf  the presentation
 ```
 
